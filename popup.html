@@ -1,0 +1,91 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="popup.css">
+<div id="viewport">
+<div id="track">
+<main id="pageMain" class="page-pane">
+<header><h1>SwipeTab</h1><span class="logo"></span></header>
+
+<section class="slim">            
+  <label class="row"><span>Geste Alt + souris</span><input type="checkbox" role="switch" id="gesture"></label>
+</section>
+
+<section>
+  <h2>Fond de la vue <span class="keys">Alt + Q</span></h2>
+  <div id="preview"><div id="scene"></div><div id="veil"></div><div id="sample" aria-hidden="true"><div class="faketab"><div class="page" style="--c:#e8704a"><i></i><i></i><i></i></div><span>Accueil</span></div><div class="faketab selected"><div class="page" style="--c:#3b82f6"><i></i><i></i><i></i></div><span>Messages</span></div><div class="faketab"><div class="page" style="--c:#22a06b"><i></i><i></i><i></i></div><span>Vidéos</span></div></div></div>
+  <div class="tabs" role="radiogroup" aria-label="Type de fond"><label><input type="radio" name="mode" value="blur"><span>Onglet flouté</span></label><label><input type="radio" name="mode" value="color"><span>Couleur</span></label></div>
+  <div id="blurBox">
+    <label class="slider"><span>Flou</span><output id="blurOut"></output><input type="range" id="blur" min="0" max="50"></label>
+    <label class="slider"><span>Assombrissement</span><output id="dimOut"></output><input type="range" id="dim" min="0" max="85"></label>
+  </div>
+  <div id="colorBox">
+    <div class="swatches" id="swatches"></div>
+    <details class="picker">
+      <summary>Couleur personnalisée</summary>
+      <label class="hexrow"><span>Code couleur</span><input id="hex" maxlength="7" spellcheck="false"></label>
+      <label class="slider"><span>Teinte</span><input type="range" class="hsl" id="h" min="0" max="360"></label>
+      <label class="slider"><span>Saturation</span><input type="range" class="hsl" id="s" min="0" max="100"></label>
+      <label class="slider"><span>Luminosité</span><input type="range" class="hsl" id="l" min="0" max="100"></label>
+    </details>
+  </div>
+</section>
+
+<button type="button" id="settingsLink" class="nav">
+  <span class="icon" aria-hidden="true">⚙︎</span>
+  <span class="text"><b>Réglages</b><small>Miniatures, animations, geste souris</small></span>
+  <span class="chevron" aria-hidden="true">›</span>
+</button>
+</main>
+
+<main id="pageAdv" class="page-pane" inert>
+<header class="sub">
+  <button type="button" id="back" class="back"><span aria-hidden="true">‹</span> Retour</button>
+  <h1>Réglages</h1>
+</header>
+
+<section>
+  <h2>Miniatures</h2>
+  <label class="slider"><span>Taille</span><output id="sizeOut"></output><input type="range" id="size" min="160" max="520" step="10"></label>
+  <label class="slider"><span>Espacement</span><output id="gapOut"></output><input type="range" id="gap" min="8" max="60" step="2"></label>
+  <label class="slider"><span>Arrondi des coins</span><output id="radiusOut"></output><input type="range" id="radius" min="0" max="32"></label>
+  <label class="row"><span>Afficher les titres</span><input type="checkbox" role="switch" id="titles"></label>
+  <div class="label">Couleur de sélection</div>
+  <div class="swatches" id="accents"></div>
+</section>
+
+<section>
+  <h2>Comportement</h2>
+  <div class="row"><span>Raccourci de la vue</span><button type="button" id="shortcut" class="key"></button></div>
+  <p class="help" id="shortcutHelp">Cliquez, puis tapez la combinaison avec Ctrl, Alt ou Méta.</p>
+  <div class="label">Animations</div>
+  <div class="tabs" role="radiogroup" aria-label="Animations"><label><input type="radio" name="speed" value="1"><span>Normales</span></label><label><input type="radio" name="speed" value="0.5"><span>Rapides</span></label><label><input type="radio" name="speed" value="0"><span>Aucune</span></label></div>
+  <div class="label">Ordre des onglets</div>
+  <div class="tabs" role="radiogroup" aria-label="Ordre des onglets"><label><input type="radio" name="order" value="bar"><span>Barre d’onglets</span></label><label><input type="radio" name="order" value="recent"><span>Derniers utilisés</span></label></div>
+</section>
+
+<section>
+  <h2>Geste souris</h2>
+  <label class="row"><span>Alt + molette : un cran, un onglet</span><input type="checkbox" role="switch" id="wheel"></label>
+  <div id="wheelBox">
+    <div class="label" id="wheelAnimLabel">Sens de l’animation à la molette</div>
+    <div class="tabs grid2" role="radiogroup" aria-labelledby="wheelAnimLabel"><label class="wide"><input type="radio" name="wheelAnim" value="auto"><span>Automatique (selon les onglets)</span></label><label><input type="radio" name="wheelAnim" value="rtl"><span>← Droite à gauche</span></label><label><input type="radio" name="wheelAnim" value="ltr"><span>→ Gauche à droite</span></label><label><input type="radio" name="wheelAnim" value="btt"><span>↑ Bas en haut</span></label><label><input type="radio" name="wheelAnim" value="ttb"><span>↓ Haut en bas</span></label></div>
+    <p class="help" id="wheelOff">Animations sur « Aucune » : le changement est immédiat.</p>
+  </div>
+  <label class="slider"><span>Distance par onglet suivant</span><output id="stepOut"></output><input type="range" id="step" min="60" max="300" step="10"></label>
+  <label class="row"><span>Inverser le sens</span><input type="checkbox" role="switch" id="invert"></label>
+</section>
+
+<footer>
+  <button type="button" id="reset">Réinitialiser</button>
+  <span id="confirm" hidden>
+    <span>Tout réinitialiser ?</span>
+    <button type="button" id="no">Annuler</button>
+    <button type="button" id="yes" class="danger">Confirmer</button>
+  </span>
+</footer>
+</main>
+</div>
+</div>
+<script src="settings.js"></script>
+<script src="popup.js"></script>

@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html { opacity: 0; } /* affiché quand le fond est prêt */
+  body { margin: 0; height: 100vh; box-sizing: border-box; overflow: auto; padding: 5vh 5vw; background: #171a21; color: #fff;
+    font: 14px system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: var(--gap, 28px); justify-content: center; align-content: safe center; }
+  button { all: unset; cursor: pointer; position: relative; width: min(var(--size, 320px), 90vw);
+    animation: pop calc(.35s * var(--speed, 1)) cubic-bezier(.22,1,.36,1) backwards; transition: transform calc(.2s * var(--speed, 1)); }
+  .view { border-radius: var(--radius, 14px); overflow: hidden; background: #2b303b; outline: 3px solid transparent; transition: outline-color .15s; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .name { margin-top: 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .no-titles .name { display: none; }
+  button:hover, button:focus { transform: scale(1.05); }
+  button:hover .view, button:focus .view { outline-color: var(--accent, #6ea8ff); }
+  #backdrop, #veil { position: fixed; z-index: -1; pointer-events: none; }
+  #backdrop { background-position: top; background-size: cover; }
+  #veil { inset: 0; background: #000; }
+  .name { text-shadow: var(--shadow, none); }
+  .close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #000b; color: #fff; opacity: 0; }
+  button:hover .close, button:focus .close { opacity: 1; }
+  .close:hover { background: #e5383b; }
+  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.85); } }
+  @media (prefers-reduced-motion: reduce) { button { animation: none; transition: none; } }
+</style>
+<body><script src="settings.js"></script><script src="placeholder.js"></script><script src="grid.js"></script></body>
