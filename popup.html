@@ -5,10 +5,10 @@
 <div id="viewport">
 <div id="track">
 <main id="pageMain" class="page-pane">
-<header><h1>SwipeTab</h1><span class="logo"></span></header>
+<header><h1>Glisse-onglets</h1><span class="logo"></span></header>
 
-<section class="slim">            
-  <label class="row"><span>Geste Alt + souris</span><input type="checkbox" role="switch" id="gesture"></label>
+<section class="slim">
+  <label class="row"><span>Geste <span class="mod">Alt</span> + souris</span><input type="checkbox" role="switch" id="gesture"></label>
 </section>
 
 <section>
@@ -66,10 +66,13 @@
 
 <section>
   <h2>Geste souris</h2>
-  <label class="row"><span>Alt + molette : un cran, un onglet</span><input type="checkbox" role="switch" id="wheel"></label>
+  <div class="label" id="moveKeyLabel">Touche du mouvement</div>
+  <div class="tabs grid2" role="radiogroup" aria-labelledby="moveKeyLabel"><label><input type="radio" name="moveKey" value="alt"><span></span></label><label><input type="radio" name="moveKey" value="ctrl"><span></span></label><label><input type="radio" name="moveKey" value="shift"><span></span></label><label><input type="radio" name="moveKey" value="meta"><span></span></label></div>
+  <label class="row"><span><span class="mod">Alt</span> + molette ou deux doigts</span><input type="checkbox" role="switch" id="wheel"></label>
   <div id="wheelBox">
     <div class="label" id="wheelAnimLabel">Sens de l’animation à la molette</div>
     <div class="tabs grid2" role="radiogroup" aria-labelledby="wheelAnimLabel"><label class="wide"><input type="radio" name="wheelAnim" value="auto"><span>Automatique (selon les onglets)</span></label><label><input type="radio" name="wheelAnim" value="rtl"><span>← Droite à gauche</span></label><label><input type="radio" name="wheelAnim" value="ltr"><span>→ Gauche à droite</span></label><label><input type="radio" name="wheelAnim" value="btt"><span>↑ Bas en haut</span></label><label><input type="radio" name="wheelAnim" value="ttb"><span>↓ Haut en bas</span></label></div>
+    <label class="slider"><span>Pavé tactile : défilement par onglet</span><output id="padStepOut"></output><input type="range" id="padStep" min="20" max="160" step="10"></label>
     <p class="help" id="wheelOff">Animations sur « Aucune » : le changement est immédiat.</p>
   </div>
   <label class="slider"><span>Distance par onglet suivant</span><output id="stepOut"></output><input type="range" id="step" min="60" max="300" step="10"></label>

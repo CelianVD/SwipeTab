@@ -46,17 +46,40 @@ function makeButton(t, delay) {
   else view.append(placeholder(t));
   view.style.aspectRatio = `${innerWidth} / ${innerHeight}`;
   b.append(view, name);
-  b.pinned = t.pinned; // un onglet épinglé ne se ferme pas depuis la vue
-  if (!t.pinned) {
+  {
     const cross = document.createElement("span");
     cross.className = "close"; cross.textContent = "✕"; cross.title = `Fermer l’onglet (${IS_MAC ? "⌫" : "Suppr"})`;
     cross.onclick = (e) => { e.stopPropagation(); closeTab(b); };
-    b.append(cross);
+    const pin = document.createElement("span");
+    pin.className = "pin"; pin.textContent = "📌"; pin.title = "Onglet épinglé (P pour détacher)";
+    b.append(cross, pin);
   }
+  setPinned(b, t.pinned);
   b.style.animationDelay = `${delay}ms`;
   b.onclick = () => open(b, view);
   b.onfocus = () => { sel = buttons.indexOf(b); };
   return b;
+}
+
+// Un onglet épinglé ne se ferme pas depuis la vue.
+function setPinned(b, pinned) {
+  b.pinned = pinned;
+  b.classList.toggle("pinned", pinned);
+}
+
+async function togglePin(b) {
+  if (chosen || closing || !b) return;
+  closing = true;
+  try {
+    const r = await browser.runtime.sendMessage({ type: "pin", index: buttons.indexOf(b) });
+    if (r) {
+      setPinned(b, r.pinned);
+      buttons = r.order.map((i) => buttons[i]);
+      for (const x of buttons) { x.style.animation = "none"; document.body.append(x); }
+      current = r.current;
+      focusTab(buttons.indexOf(b));
+    }
+  } finally { closing = false; }
 }
 
 // Rouvre le dernier onglet fermé depuis la vue.
@@ -154,6 +177,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (!e.repeat && buttons[sel]) closeTab(buttons[sel]); }
   else if (isUndo(e)) { e.preventDefault(); if (!e.repeat) undoClose(); }
   else if (isShortcut(e, prefs.shortcut)) { e.preventDefault(); if (!e.repeat) next(); }
+  else if (isPin(e, prefs.shortcut)) { e.preventDefault(); if (!e.repeat) togglePin(buttons[sel]); }
   else if (e.key === "ArrowRight") { e.preventDefault(); focusTab(sel + 1); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); focusTab(sel - 1); }
   else if (e.key === "ArrowDown") { e.preventDefault(); moveRow(1); }
@@ -171,6 +195,7 @@ addEventListener("message", (e) => {
   if (e.data === "glisse-next") next();
   else if (e.data === "glisse-release") commit();
   else if (e.data === "glisse-undo") undoClose();
+  else if (e.data === "glisse-pin") togglePin(buttons[sel]);
   else if (e.data === "glisse-delete" && buttons[sel]) closeTab(buttons[sel]);
   else if (e.data && e.data.type === "glisse-pending") {
     for (let i = 0; i < e.data.steps; i++) next();

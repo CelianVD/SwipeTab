@@ -18,6 +18,8 @@ const keyName = (e) => IS_MAC && e.altKey && /^[A-Z0-9]$/.test(String.fromCharCo
   ? String.fromCharCode(e.keyCode).toLowerCase() : e.key.toLowerCase();
 // ⌘ Z sur Mac, Ctrl + Z ailleurs (la touche du raccourci peut rester enfoncée).
 const isUndo = (e) => (IS_MAC ? e.metaKey : e.ctrlKey) && !e.shiftKey && keyName(e) === "z";
+// P : épingler (sans Ctrl ni ⌘, sauf si le raccourci de la vue les utilise).
+const isPin = (e, s) => keyName(e) === "p" && (!e.ctrlKey || s.ctrl) && (!e.metaKey || s.meta);
 const isShortcut = (e, s) => keyName(e) === s.key &&
   e.altKey === s.alt && e.ctrlKey === s.ctrl && e.shiftKey === s.shift && e.metaKey === s.meta;
 // La touche qu'on garde enfoncée : la relâcher valide la vue.

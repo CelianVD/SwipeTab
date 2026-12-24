@@ -19,6 +19,9 @@
   .close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #000b; color: #fff; opacity: 0; }
   button:hover .close, button:focus .close { opacity: 1; }
   .close:hover { background: #e5383b; }
+  .pin { display: none; position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: #000b; }
+  .pinned .pin { display: grid; }
+  .pinned .close { display: none; }
   @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.85); } }
   @media (prefers-reduced-motion: reduce) { button { animation: none; transition: none; } }
 </style>

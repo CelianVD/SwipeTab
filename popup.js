@@ -23,16 +23,17 @@ function hexToHsl(hex) {
 
 function render(skip) {
   const { mode, blur, dim, color } = settings, isBlur = mode === "blur";
-  for (const k of ["mode", "speed", "order", "wheelAnim"]) document.querySelector(`[name=${k}][value="${settings[k]}"]`).checked = true;
+  for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey"]) document.querySelector(`[name=${k}][value="${settings[k]}"]`).checked = true;
   $("blurBox").hidden = !isBlur;
   $("colorBox").hidden = isBlur;
   $("blur").value = blur; $("blurOut").textContent = `${blur} px`;
   $("dim").value = dim; $("dimOut").textContent = `${dim} %`;
-  for (const k of ["size", "gap", "radius", "step"]) {
+  for (const k of ["size", "gap", "radius", "step", "padStep"]) {
     $(k).value = settings[k]; $(`${k}Out`).textContent = `${settings[k]} px`;
   }
   for (const k of ["titles", "gesture", "invert", "wheel"]) $(k).checked = settings[k];
   $("wheelBox").hidden = !settings.wheel;
+  for (const m of document.querySelectorAll(".mod")) m.textContent = MODS[settings.moveKey].label;
   $("wheelOff").hidden = settings.speed !== 0;
   for (const b of $("accents").children) b.setAttribute("aria-pressed", b.value === settings.accent);
   if (skip !== "hex") $("hex").value = color;
@@ -66,7 +67,13 @@ function set(change, skip) {
   browser.storage.local.set(settings);
 }
 
-const HELP = $("shortcutHelp").textContent;
+// Noms des touches selon le système. La touche Windows est réservée par le système : masquée hors Mac.
+for (const r of document.querySelectorAll("[name=moveKey]")) {
+  r.nextElementSibling.textContent = MODS[r.value].label;
+  r.parentElement.hidden = r.value === "meta" && !IS_MAC;
+}
+const COMBO = IS_MAC ? "⌃, ⌥ ou ⌘" : "Ctrl, Alt ou Méta";
+const HELP = `Cliquez, puis tapez la combinaison avec ${COMBO}.`;
 let recording = false;
 function stopRecording() {
   recording = false;
@@ -86,10 +93,14 @@ $("shortcut").onkeydown = (e) => {
   if (e.key === "Escape") return stopRecording();
   if (["Alt", "Control", "Shift", "Meta", "AltGraph"].includes(e.key)) return;
   if (!(e.altKey || e.ctrlKey || e.metaKey) || ["Delete", "Backspace", "Tab"].includes(e.key) || e.key.startsWith("Arrow")) {
-    $("shortcutHelp").textContent = "Combinaison impossible : ajoutez Ctrl, Alt ou Méta à une lettre ou un chiffre.";
+    $("shortcutHelp").textContent = `Combinaison impossible : ajoutez ${COMBO} à une lettre ou un chiffre.`;
     return;
   }
-  set({ shortcut: { key: e.key.toLowerCase(), alt: e.altKey, ctrl: e.ctrlKey, shift: e.shiftKey, meta: e.metaKey } });
+  if (IS_MAC && e.metaKey && "qwtnhm".includes(keyName(e))) {
+    $("shortcutHelp").textContent = "Combinaison réservée par macOS ou Firefox.";
+    return;
+  }
+  set({ shortcut: { key: keyName(e), alt: e.altKey, ctrl: e.ctrlKey, shift: e.shiftKey, meta: e.metaKey } });
 };
 
 for (const c of COLORS) {
@@ -104,9 +115,9 @@ for (const c of ["#6ea8ff", "#ffffff", "#22c55e", "#facc15", "#f97316", "#ef4444
   b.onclick = () => set({ accent: c });
   $("accents").append(b);
 }
-for (const k of ["size", "gap", "radius", "step"]) $(k).oninput = (e) => set({ [k]: +e.target.value });
+for (const k of ["size", "gap", "radius", "step", "padStep"]) $(k).oninput = (e) => set({ [k]: +e.target.value });
 for (const k of ["titles", "gesture", "invert", "wheel"]) $(k).onchange = (e) => set({ [k]: e.target.checked });
-for (const k of ["mode", "speed", "order", "wheelAnim"])
+for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey"])
   document.querySelectorAll(`[name=${k}]`).forEach((r) => r.onchange = () => set({ [k]: k === "speed" ? +r.value : r.value }));
 $("blur").oninput = (e) => set({ blur: +e.target.value });
 $("dim").oninput = (e) => set({ dim: +e.target.value });

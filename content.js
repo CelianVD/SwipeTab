@@ -134,6 +134,11 @@ addEventListener("keydown", (e) => {
     if (!grid.pending && !e.repeat) grid.contentWindow.postMessage("glisse-undo", "*");
     return;
   }
+  if (grid && isPin(e, prefs.shortcut) && !isShortcut(e, prefs.shortcut)) {
+    e.preventDefault();
+    if (!grid.pending && !e.repeat) grid.contentWindow.postMessage("glisse-pin", "*");
+    return;
+  }
   if (!isShortcut(e, prefs.shortcut) || g || e.repeat) return;
   e.preventDefault();
   if (!grid) openGrid();

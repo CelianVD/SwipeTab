@@ -42,7 +42,7 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
     const missing = tabs.filter((t) => !shots.has(t.id) && !t.discarded).map((t) =>
       browser.tabs.captureTab(t.id, { format: "jpeg", quality: 92 }).then((img) => shots.set(t.id, img)).catch(() => {}));
     await Promise.race([Promise.all(missing), new Promise((r) => setTimeout(r, 400))]);
-    sessions.set(win, { tabs, index });
+    sessions.set(win, { tabs, index, recent: msg.recent });
     // Onglets verticaux ? (Firefox 142+ ; avant, on les considère horizontaux.)
     let vertical = false;
     try { vertical = (await browser.browserSettings.verticalTabs.get({})).value; } catch (e) { /* ancien Firefox */ }
@@ -69,6 +69,20 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
       browser.tabs.sendMessage(next.id, { type: "open-grid" }).catch(() => {});
     } else await browser.tabs.remove(tab.id);
     return true;
+  }
+  if (msg.type === "pin") {
+    const tab = s.tabs[msg.index];
+    if (!tab) return null;
+    const pinned = !tab.pinned, current = s.tabs[s.index];
+    await browser.tabs.update(tab.id, { pinned });
+    tab.pinned = pinned;
+    const before = [...s.tabs];
+    if (!s.recent) { // Firefox déplace l'onglet : la vue suit l'ordre de la barre
+      const place = new Map((await browser.tabs.query({ windowId: win })).map((t) => [t.id, t.index]));
+      s.tabs.sort((a, b) => place.get(a.id) - place.get(b.id));
+      s.index = s.tabs.indexOf(current);
+    }
+    return { pinned, current: s.index, order: s.tabs.map((t) => before.indexOf(t)) };
   }
   if (msg.type === "undo") {
     const stack = closed.get(win) || [];
