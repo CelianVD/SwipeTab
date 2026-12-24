@@ -1,16 +1,31 @@
+const IS_MAC = /Mac/.test(navigator.platform);
+// Touches possibles pour le mouvement (geste souris et molette).
+const MODS = {
+  alt: { prop: "altKey", key: "Alt", label: IS_MAC ? "⌥ Option" : "Alt" },
+  ctrl: { prop: "ctrlKey", key: "Control", label: IS_MAC ? "⌃ Control" : "Ctrl" },
+  meta: { prop: "metaKey", key: "Meta", label: IS_MAC ? "⌘ Commande" : "Méta" },
+  shift: { prop: "shiftKey", key: "Shift", label: IS_MAC ? "⇧ Maj" : "Maj" },
+};
+
 // Réglages (partagés entre la popup, la vue Alt+Q et le geste souris).
 const DEFAULTS = { mode: "blur", blur: 18, dim: 45, color: "#171a21",
   size: 320, gap: 28, radius: 14, accent: "#6ea8ff", titles: true,
   speed: 1, order: "bar", gesture: true, step: 150, invert: false,
-  wheel: true, wheelAnim: "auto", shortcut: { key: "q", alt: true, ctrl: false, shift: false, meta: false } };
+  wheel: true, wheelAnim: "auto", moveKey: "alt", padStep: 40, shortcut: { key: "q", alt: true, ctrl: false, shift: false, meta: false } };
 
-const isShortcut = (e, s) => e.key.toLowerCase() === s.key &&
+// Sur Mac, Option + lettre tape un caractère spécial (œ, ‡…) : on retrouve la lettre par keyCode.
+const keyName = (e) => IS_MAC && e.altKey && /^[A-Z0-9]$/.test(String.fromCharCode(e.keyCode))
+  ? String.fromCharCode(e.keyCode).toLowerCase() : e.key.toLowerCase();
+// ⌘ Z sur Mac, Ctrl + Z ailleurs (la touche du raccourci peut rester enfoncée).
+const isUndo = (e) => (IS_MAC ? e.metaKey : e.ctrlKey) && !e.shiftKey && keyName(e) === "z";
+const isShortcut = (e, s) => keyName(e) === s.key &&
   e.altKey === s.alt && e.ctrlKey === s.ctrl && e.shiftKey === s.shift && e.metaKey === s.meta;
 // La touche qu'on garde enfoncée : la relâcher valide la vue.
 const holdKey = (s) => (s.alt ? "Alt" : s.ctrl ? "Control" : "Meta");
-const shortcutLabel = (s) => [s.ctrl && "Ctrl", s.alt && "Alt", s.shift && "Maj", s.meta && "Méta",
+const shortcutLabel = (s) => [s.ctrl && (IS_MAC ? "⌃" : "Ctrl"), s.alt && (IS_MAC ? "⌥" : "Alt"),
+  s.shift && (IS_MAC ? "⇧" : "Maj"), s.meta && (IS_MAC ? "⌘" : "Méta"),
   s.key === " " ? "Espace" : s.key.length === 1 ? s.key.toUpperCase() : s.key[0].toUpperCase() + s.key.slice(1)]
-  .filter(Boolean).join(" + ");
+  .filter(Boolean).join(IS_MAC ? " " : " + ");
 
 // Texte sombre sur fond clair, blanc sinon.
 function textColor(hex) {

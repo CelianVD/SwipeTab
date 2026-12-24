@@ -1,12 +1,12 @@
 {
   "manifest_version": 2,
-  "name": "SwipeTab",
-  "version": "0.1",
-  "description": "Alt + souris vers la gauche ou la droite pour changer d'onglet.",
-  "permissions": ["<all_urls>", "tabs", "storage", "browserSettings"],
-  "browser_action": { "default_title": "SwipeTab", "default_popup": "popup.html" },
+  "name": "Glisse-onglets",
+  "version": "1.2",
+  "description": "Une touche + la souris ou le pavé tactile pour changer d'onglet (Alt / Option par défaut).",
+  "permissions": ["<all_urls>", "tabs", "storage", "browserSettings", "sessions"],
+  "browser_action": { "default_title": "Glisse-onglets", "default_popup": "popup.html" },
   "background": { "scripts": ["background.js"] },
   "content_scripts": [{ "matches": ["<all_urls>"], "js": ["settings.js", "content.js"], "run_at": "document_start" }],
   "web_accessible_resources": ["overlay.html", "grid.html"],
-  "browser_specific_settings": { "gecko": { "id": "swipetab@local" } }
+  "browser_specific_settings": { "gecko": { "id": "glisse-onglets@local" } }
 }

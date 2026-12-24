@@ -1,7 +1,10 @@
 const shots = new Map();
 const sessions = new Map(); // windowId -> liste d'onglets figée pendant le geste
+const closed = new Map(); // windowId -> onglets fermés depuis la vue
+const restoring = new Set(); // fenêtres où l'on ne doit pas photographier la vue
 
 async function capture(windowId) {
+  if (restoring.has(windowId)) return;
   try {
     const [tab] = await browser.tabs.query({ active: true, windowId });
     const img = await browser.tabs.captureVisibleTab(windowId, { format: "jpeg", quality: 92 });
@@ -48,11 +51,14 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
   const s = sessions.get(win);
   if (!s) return;
   if (msg.type === "data") {
-    return { index: s.index, tabs: s.tabs.map((t) => ({ title: t.title, img: /^about:(?!newtab|home)/.test(t.url) ? undefined : shots.get(t.id), icon: t.favIconUrl, url: t.url })) };
+    return { index: s.index, tabs: s.tabs.map((t) => ({ pinned: t.pinned, title: t.title, img: /^about:(?!newtab|home)/.test(t.url) ? undefined : shots.get(t.id), icon: t.favIconUrl, url: t.url })) };
   }
   if (msg.type === "close") {
     const tab = s.tabs[msg.index];
-    if (!tab || s.tabs.length < 2) return false;
+    if (!tab || tab.pinned || s.tabs.length < 2) return false;
+    const stack = closed.get(win) || [];
+    stack.push({ tab, index: msg.index, shot: shots.get(tab.id) });
+    closed.set(win, stack.slice(-25));
     s.tabs.splice(msg.index, 1);
     if (msg.index < s.index) s.index--;
     if (tab.id === sender.tab.id) {
@@ -63,6 +69,27 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
       browser.tabs.sendMessage(next.id, { type: "open-grid" }).catch(() => {});
     } else await browser.tabs.remove(tab.id);
     return true;
+  }
+  if (msg.type === "undo") {
+    const stack = closed.get(win) || [];
+    const last = stack.pop();
+    if (!last) return null;
+    const found = (await browser.sessions.getRecentlyClosed())
+      .find((r) => r.tab && r.tab.windowId === win && r.tab.url === last.tab.url);
+    if (!found) return null; // oublié par Firefox (navigation privée, déjà rouvert…)
+    restoring.add(win);
+    try {
+      const { tab } = await browser.sessions.restore(found.tab.sessionId);
+      await browser.tabs.update(sender.tab.id, { active: true }); // on reste sur la vue
+      const index = Math.min(last.index, s.tabs.length);
+      s.tabs.splice(index, 0, { ...last.tab, id: tab.id });
+      if (index <= s.index) s.index++;
+      if (last.shot) shots.set(tab.id, last.shot);
+      const t = last.tab;
+      return { index, tab: { title: t.title, url: t.url, icon: t.favIconUrl, img: /^about:(?!newtab|home)/.test(t.url) ? undefined : last.shot } };
+    } finally {
+      setTimeout(() => restoring.delete(win), 600);
+    }
   }
   if (msg.type === "go" && s.tabs[msg.index]) {
     await browser.tabs.update(s.tabs[msg.index].id, { active: true });

@@ -38,10 +38,61 @@ function focusTab(i) {
   buttons[sel].focus();
 }
 
+function makeButton(t, delay) {
+  const b = document.createElement("button"), view = document.createElement("div"), name = document.createElement("div");
+  view.className = "view"; name.className = "name";
+  name.textContent = t.title;
+  if (t.img) { const img = new Image(); img.src = t.img; view.append(img); }
+  else view.append(placeholder(t));
+  view.style.aspectRatio = `${innerWidth} / ${innerHeight}`;
+  b.append(view, name);
+  b.pinned = t.pinned; // un onglet épinglé ne se ferme pas depuis la vue
+  if (!t.pinned) {
+    const cross = document.createElement("span");
+    cross.className = "close"; cross.textContent = "✕"; cross.title = `Fermer l’onglet (${IS_MAC ? "⌫" : "Suppr"})`;
+    cross.onclick = (e) => { e.stopPropagation(); closeTab(b); };
+    b.append(cross);
+  }
+  b.style.animationDelay = `${delay}ms`;
+  b.onclick = () => open(b, view);
+  b.onfocus = () => { sel = buttons.indexOf(b); };
+  return b;
+}
+
+// Rouvre le dernier onglet fermé depuis la vue.
+async function undoClose() {
+  if (chosen || closing) return;
+  closing = true;
+  try {
+    const r = await browser.runtime.sendMessage({ type: "undo" });
+    if (r) {
+      const b = makeButton(r.tab, 0);
+      document.body.insertBefore(b, buttons[r.index] || null);
+      buttons.splice(r.index, 0, b);
+      if (r.index <= current) current++;
+      window.focus();
+      focusTab(r.index);
+    }
+  } finally { closing = false; }
+}
+
+// ↑ ↓ : la miniature la plus proche sur la ligne voisine.
+function moveRow(dir) {
+  const from = buttons[sel];
+  if (!from) return;
+  const rows = [...new Set(buttons.map((b) => b.offsetTop))].sort((a, b) => a - b);
+  const top = rows[rows.indexOf(from.offsetTop) + dir];
+  if (top === undefined) return;
+  const x = (b) => b.offsetLeft + b.offsetWidth / 2;
+  const best = buttons.filter((b) => b.offsetTop === top)
+    .reduce((m, b) => Math.abs(x(b) - x(from)) < Math.abs(x(m) - x(from)) ? b : m);
+  focusTab(buttons.indexOf(best));
+}
+
 let closing = false;
 async function closeTab(b) {
   const i = buttons.indexOf(b);
-  if (chosen || closing || i < 0 || buttons.length < 2) return;
+  if (chosen || closing || i < 0 || b.pinned || buttons.length < 2) return;
   closing = true;
   if (await browser.runtime.sendMessage({ type: "close", index: i })) {
     b.remove();
@@ -87,19 +138,7 @@ Promise.all([
   document.body.classList.toggle("no-titles", !prefs.titles);
   await background(settings, tabs[index] && tabs[index].img);
   buttons = tabs.map((t, i) => {
-    const b = document.createElement("button"), view = document.createElement("div"), name = document.createElement("div");
-    view.className = "view"; name.className = "name";
-    name.textContent = t.title;
-    if (t.img) { const img = new Image(); img.src = t.img; view.append(img); }
-    else view.append(placeholder(t));
-    const cross = document.createElement("span");
-    cross.className = "close"; cross.textContent = "✕"; cross.title = "Fermer l’onglet (Suppr)";
-    cross.onclick = (e) => { e.stopPropagation(); closeTab(b); };
-    b.append(view, name, cross);
-    view.style.aspectRatio = `${innerWidth} / ${innerHeight}`;
-    b.style.animationDelay = `${ms(Math.min(i * 30, 300))}ms`;
-    b.onclick = () => open(b, view);
-    b.onfocus = () => { sel = buttons.indexOf(b); };
+    const b = makeButton(t, ms(Math.min(i * 30, 300)));
     document.body.append(b);
     return b;
   });
@@ -113,9 +152,12 @@ Promise.all([
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") { e.preventDefault(); back(); }
   else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (!e.repeat && buttons[sel]) closeTab(buttons[sel]); }
+  else if (isUndo(e)) { e.preventDefault(); if (!e.repeat) undoClose(); }
   else if (isShortcut(e, prefs.shortcut)) { e.preventDefault(); if (!e.repeat) next(); }
   else if (e.key === "ArrowRight") { e.preventDefault(); focusTab(sel + 1); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); focusTab(sel - 1); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); moveRow(1); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); moveRow(-1); }
 });
 // Alt relâché : on va sur l'onglet sélectionné (comme Alt+Tab).
 function commit() {
@@ -128,6 +170,7 @@ function next() { if (buttons.length) focusTab(sel + 1); }
 addEventListener("message", (e) => {
   if (e.data === "glisse-next") next();
   else if (e.data === "glisse-release") commit();
+  else if (e.data === "glisse-undo") undoClose();
   else if (e.data === "glisse-delete" && buttons[sel]) closeTab(buttons[sel]);
   else if (e.data && e.data.type === "glisse-pending") {
     for (let i = 0; i < e.data.steps; i++) next();

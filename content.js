@@ -8,6 +8,8 @@ const DEAD_ZONE = 40;  // pixels avant que le geste démarre
 let anchor = null;
 let g = null;          // geste en cours
 let grid = null;       // vue d'ensemble (Alt+Q)
+let ctrlDown = false;  // distingue la vraie touche Control du pincement sur pavé tactile
+const move = () => MODS[prefs.moveKey] || MODS.alt;
 
 // Dès la zone morte franchie : 1 onglet, et on y reste sur une large plage.
 // Ensuite, un onglet de plus tous les prefs.step pixels. Revenir au départ annule.
@@ -32,7 +34,7 @@ async function begin(me) {
   g = me;
   const info = await browser.runtime.sendMessage({ type: "start" });
   if (g !== me) return;
-  // Geste éclair (Alt relâché avant que la vue soit prête) : un seul onglet.
+  // Geste éclair (touche relâchée avant que la vue soit prête) : un seul onglet.
   // (À la molette, on affiche quand même la vue pour jouer l'animation.)
   if (me.released && !me.wheel) {
     g = null;
@@ -101,7 +103,7 @@ function wheelStep(dir) {
   g.steps = (g.steps || 0) + dir;
   if (g.count !== undefined) turn();
   if (fresh) begin(g);
-  // Validation au relâchement d'Alt, ou après un court arrêt de la molette.
+  // Validation au relâchement de la touche, ou après un court arrêt de la molette.
   clearTimeout(wheelTimer);
   wheelTimer = setTimeout(() => end(true), 900);
 }
@@ -127,6 +129,11 @@ addEventListener("keydown", (e) => {
     if (!grid.pending) grid.contentWindow.postMessage("glisse-delete", "*");
     return;
   }
+  if (grid && isUndo(e)) {
+    e.preventDefault();
+    if (!grid.pending && !e.repeat) grid.contentWindow.postMessage("glisse-undo", "*");
+    return;
+  }
   if (!isShortcut(e, prefs.shortcut) || g || e.repeat) return;
   e.preventDefault();
   if (!grid) openGrid();
@@ -149,7 +156,8 @@ addEventListener("message", (e) => {
 
 addEventListener("mousemove", (e) => {
   if (!e.isTrusted || grid || (g && g.ending)) return;
-  if (!e.altKey) return end(true);
+  ctrlDown = e.ctrlKey;
+  if (!e[move().prop]) return end(true);
   if (g && g.wheel) return;
   if (anchor === null) anchor = e.screenX;
   if (g && g.released) return;
@@ -165,28 +173,49 @@ addEventListener("keyup", (e) => {
     if (grid.pending) grid.pending.released = true;
     else grid.contentWindow.postMessage("glisse-release", "*");
   }
-  if (e.key !== "Alt") return;
+  if (e.key === "Control") ctrlDown = false;
+  if (e.key !== move().key) return;
   if (g) e.preventDefault(); // évite l'ouverture du menu Firefox
   end(true);
 }, true);
 addEventListener("keydown", (e) => {
   if (e.isTrusted && e.key === "Escape" && g) { e.preventDefault(); end(false); }
 }, true);
-addEventListener("blur", (e) => { if (e.target === window) end(false); });
+addEventListener("keydown", (e) => { if (e.isTrusted && e.key === "Control") ctrlDown = true; }, true);
+addEventListener("blur", (e) => { if (e.target === window) { ctrlDown = false; end(false); } });
 
-// Alt + molette : un cran = un onglet (vers le bas : à droite).
+// Touche + molette ou deux doigts : vers le bas ou la droite = onglet de droite.
 let wheelSum = 0, wheelTime = 0;
+let padTime = -Infinity, padHeld = -Infinity; // dernier défilement du pavé / avec la touche
+// Un pincement sur pavé tactile arrive comme Ctrl + molette, sans touche enfoncée.
+const holding = (e) => prefs.moveKey === "ctrl" ? e.ctrlKey && ctrlDown : e[move().prop] && !e.ctrlKey;
+const swallow = (e) => { e.preventDefault(); e.stopPropagation(); };
 addEventListener("wheel", (e) => {
-  if (!e.isTrusted || !e.altKey || e.ctrlKey || !prefs.wheel || grid) return;
-  e.preventDefault(); // sinon Firefox navigue dans l'historique
-  e.stopPropagation();
+  if (!e.isTrusted || grid || !prefs.wheel) return;
+  const notch = e.deltaMode !== 0; // souris à crans (lu avant deltaX / deltaY)
+  const now = e.timeStamp;
+  if (!holding(e)) {
+    // Inertie du pavé après le relâchement de la touche : la page ne doit pas défiler.
+    if (!notch && !e.ctrlKey && now - padHeld < 1000 && now - padTime < 100) { padTime = now; swallow(e); }
+    return;
+  }
+  swallow(e); // sinon Firefox navigue dans l'historique ou zoome
+  // L'axe dominant : deux doigts à l'horizontale, ou Maj + molette sur Mac.
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (!d) return;
   anchor = null;
-  // Un pavé tactile envoie beaucoup de petits défilements : on les cumule.
-  wheelSum += e.deltaMode ? Math.sign(e.deltaY) * 40 : e.deltaY;
-  if (Math.abs(wheelSum) < 40 || e.timeStamp - wheelTime < 80) return;
+  if (notch) wheelSum = Math.sign(d);
+  else {
+    // Le pavé envoie beaucoup de petits défilements : on les cumule.
+    if (now - padTime > 400 || Math.sign(d) !== Math.sign(wheelSum)) wheelSum = 0;
+    wheelSum += d;
+    padTime = padHeld = now;
+    if (Math.abs(wheelSum) < prefs.padStep) return;
+  }
+  if (now - wheelTime < 80) return;
   wheelStep(Math.sign(wheelSum));
   wheelSum = 0;
-  wheelTime = e.timeStamp;
+  wheelTime = now;
 }, { capture: true, passive: false });
 
 // Après fermeture de l'onglet courant, la vue se rouvre sur le voisin.
