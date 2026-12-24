@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenue dans Glisse-onglets</title>
+<style>
+  :root { --accent: #4a59e8; --bg: #f4f4f7; --card: #fff; --text: #14151a; --soft: #5d606c; --line: #0000001a; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #8e99ff; --bg: #0f1014; --card: #1a1b21; --text: #f1f2f6; --soft: #a5a8b5; --line: #ffffff1f; } }
+  * { box-sizing: border-box; }
+  body { max-width: 640px; margin: 0 auto; padding: 14vh 24px 80px; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, sans-serif; }
+  h1 { font-size: 34px; letter-spacing: -.03em; line-height: 1.15; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 48px 0 8px; }
+  p { margin: 8px 0; color: var(--soft); }
+  dt { font-weight: 700; margin-top: 16px; }
+  dd { margin: 0; color: var(--soft); }
+  li { margin-bottom: 20px; }
+  code, kbd { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 14px; overflow-wrap: anywhere; }
+  button, .btn { display: inline-block; font: 600 14px system-ui, sans-serif; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; margin-top: 6px; cursor: pointer; text-decoration: none; }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+  .window { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); margin: 16px 0; }
+  .bar { display: flex; gap: 4px; padding: 6px; height: 40px; overflow: hidden; border-bottom: 1px solid var(--line); transition: height .3s, padding .3s; }
+  .bar i { flex: 1; border-radius: 6px; background: var(--line); }
+  .bar i:first-child { background: var(--accent); }
+  .page { height: 90px; }
+  .hidden .bar { height: 0; padding-block: 0; border: 0; }
+  label { display: flex; gap: 10px; align-items: center; font-weight: 600; cursor: pointer; }
+  section h1 { font-size: 30px; }
+  .do { font-size: 20px; color: var(--text); margin: 24px 0; }
+  .muted { font-size: 14px; }
+  .link { background: none; border: 0; padding: 0; color: var(--soft); text-decoration: underline; font-weight: 400; margin-top: 40px; }
+  summary { cursor: pointer; font-weight: 600; margin: 24px 0 8px; }
+  input { width: 20px; height: 20px; accent-color: var(--accent); }
+</style>
+</head>
+<body>
+<p class="muted" id="count"></p>
+
+<section data-step="1" hidden>
+  <h1>Bienvenue. On essaie ensemble ?</h1>
+  <p>Un nouvel onglet vous attend juste à droite.</p>
+  <p class="do">Gardez <kbd class="mod">Alt</kbd> enfoncée, glissez la souris vers la <b class="dir">gauche</b>, puis relâchez.</p>
+  <p class="muted">Sur un pavé tactile, déplacez simplement un doigt.</p>
+</section>
+
+<section data-step="2" hidden>
+  <h1>Bravo, vous avez changé d’onglet</h1>
+  <p>Il y a aussi la molette, ou deux doigts sur le pavé tactile.</p>
+  <p class="do">Gardez <kbd class="mod">Alt</kbd> et faites un cran de molette vers le bas, ou balayez à deux doigts.</p>
+  <p class="muted">Si rien ne bouge, essayez l’autre sens.</p>
+</section>
+
+<section data-step="3" hidden>
+  <h1>Et pour tout voir d’un coup</h1>
+  <p class="do">Gardez <kbd class="mod">Alt</kbd> et tapez <kbd id="key">Q</kbd>. Sans lâcher, allez sur l’onglet suivant avec <kbd>→</kbd>, puis relâchez.</p>
+  <p class="muted">Dans cette vue, <kbd>P</kbd> épingle un onglet et <kbd class="undo">Ctrl + Z</kbd> rouvre celui que vous venez de fermer.</p>
+</section>
+
+<section data-step="4" hidden>
+  <h1>Vous savez tout</h1>
+  <p>Les touches et l’apparence se changent avec le bouton de l’extension.</p>
+  <button class="btn main" id="done">Terminer et fermer ces onglets</button>
+  <details>
+  <summary>Envie de masquer la barre d’onglets ? (facultatif)</summary>
+  <p>Firefox n’autorise pas les extensions à le faire seules. Il faut installer une fois un petit fichier, <code>userChrome.css</code>.</p>
+<div class="window" id="demo" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="page"></div></div>
+
+<p>Votre système :</p>
+<div id="os"><button data-os="mac">macOS</button> <button data-os="win">Windows</button> <button data-os="linux">Linux</button></div>
+
+<ol>
+  <li>Autorisez les fichiers de style. Ouvrez un nouvel onglet, collez <code>about:config</code>, acceptez l’avertissement, cherchez ce réglage et passez-le sur <code>true</code>.<br>
+    <button data-copy="about:config">Copier about:config</button> <button data-copy="toolkit.legacyUserProfileCustomizations.stylesheets">Copier le nom du réglage</button></li>
+  <li>Ouvrez votre dossier de profil : allez sur <code>about:support</code>, ligne « Dossier de profil », puis cliquez sur <b id="open"></b>.<br>
+    <button data-copy="about:support">Copier about:support</button></li>
+  <li>Dans ce dossier, créez un dossier <code>chrome</code> (en minuscules). <span id="folder"></span></li>
+  <li>Téléchargez le fichier et déplacez-le dans <code>chrome</code>. Si un <code>userChrome.css</code> existe déjà, collez le contenu à la fin du vôtre au lieu de le remplacer.<br>
+    <a class="btn main" href="userChrome.css" download="userChrome.css">Télécharger userChrome.css</a></li>
+  <li>Quittez complètement Firefox avec <b id="quit"></b>, puis relancez-le.</li>
+  <li>Revenez à cette étape (réglages, « Revoir la présentation ») et activez :<br>
+    <label><input type="checkbox" id="hideTabs">Masquer la barre d’onglets</label></li>
+</ol>
+<p>La barre est toujours là ? Vérifiez que le réglage de l’étape 1 est sur <code>true</code>, que le fichier s’appelle bien <code>userChrome.css</code> (pas <code>.txt</code>) et que Firefox a été quitté. Les boutons de fenêtre ont disparu ? Activez « Barre de titre » dans « Personnaliser la barre d’outils ».</p>
+  </details>
+</section>
+
+<button class="link" id="skip">Passer cette étape</button>
+<script src="settings.js"></script>
+<script src="content.js"></script>
+<script src="onboarding.js"></script>
+</body>
+</html>

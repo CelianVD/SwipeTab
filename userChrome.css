@@ -1,0 +1,20 @@
+/*
+  Glisse-onglets : masque la barre d'onglets native quand l'option est activée.
+
+  Installation (macOS, Windows, Linux) :
+  1. about:config > toolkit.legacyUserProfileCustomizations.stylesheets > true
+  2. about:support > « Dossier de profil » > Ouvrir
+  3. Créez-y un dossier « chrome » et placez-y ce fichier.
+     Si vous avez déjà un userChrome.css, collez ce bloc À LA FIN du vôtre.
+  4. Quittez Firefox puis relancez-le.
+*/
+
+/* Barre horizontale (en haut, ou déplacée en bas) */
+:root[titlepreface*="\2063"] #TabsToolbar {
+  visibility: collapse !important;
+}
+
+/* Onglets verticaux, à gauche ou à droite, larges ou en icônes */
+:root[titlepreface*="\2063"] #sidebar-main {
+  display: none !important;
+}

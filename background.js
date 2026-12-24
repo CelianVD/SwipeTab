@@ -109,3 +109,20 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
     await browser.tabs.update(s.tabs[msg.index].id, { active: true });
   }
 });
+
+// Barre d'onglets masquée : un marqueur invisible dans le titre de la fenêtre, lu par userChrome.css.
+const MARK = "\u200B\u2063";
+async function markWindows() {
+  const { hideTabs } = await browser.storage.local.get({ hideTabs: false });
+  for (const w of await browser.windows.getAll()) {
+    await browser.windows.update(w.id, { titlePreface: hideTabs ? MARK : "" }).catch(() => {});
+  }
+}
+browser.storage.onChanged.addListener((changes) => { if (changes.hideTabs) markWindows(); });
+browser.windows.onCreated.addListener(markWindows);
+markWindows();
+
+// Présentation à la première installation.
+browser.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") browser.tabs.create({ url: "onboarding.html" });
+});

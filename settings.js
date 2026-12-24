@@ -11,7 +11,7 @@ const MODS = {
 const DEFAULTS = { mode: "blur", blur: 18, dim: 45, color: "#171a21",
   size: 320, gap: 28, radius: 14, accent: "#6ea8ff", titles: true,
   speed: 1, order: "bar", gesture: true, step: 150, invert: false,
-  wheel: true, wheelAnim: "auto", moveKey: "alt", padStep: 40, shortcut: { key: "q", alt: true, ctrl: false, shift: false, meta: false } };
+  wheel: true, hideTabs: false, wheelAnim: "auto", moveKey: "alt", padStep: 40, shortcut: { key: "q", alt: true, ctrl: false, shift: false, meta: false } };
 
 // Sur Mac, Option + lettre tape un caractère spécial (œ, ‡…) : on retrouve la lettre par keyCode.
 const keyName = (e) => IS_MAC && e.altKey && /^[A-Z0-9]$/.test(String.fromCharCode(e.keyCode))
