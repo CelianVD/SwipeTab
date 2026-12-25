@@ -37,7 +37,7 @@ jobs:
           fi
 
       - name: Vérifier l'extension avec web-ext lint
-        run: npx --yes web-ext lint --ignore-files ".github/**" "README.md" "LICENSE"
+        run: npx --yes web-ext lint --ignore-files ".github/**" "icons/**" "README.md" "LICENSE"
 
       - name: Envoyer et signer sur AMO
         env:
@@ -47,6 +47,6 @@ jobs:
           npx --yes web-ext sign \
             --channel=listed \
             --approval-timeout=0 \
-            --ignore-files ".github/**" "README.md" "LICENSE" \
+            --ignore-files ".github/**" "icons/**" "README.md" "LICENSE" \
             --api-key="$AMO_JWT_ISSUER" \
             --api-secret="$AMO_JWT_SECRET"
