@@ -118,7 +118,7 @@ async function markWindows() {
   const tabs = s.hideUi === "tabs" || s.hideUi === "all";
   const mark = (tabs ? TABS : "")
     + (s.hideUi === "url" || s.hideUi === "all" ? URLBAR : "")
-    + (s.hideUi === "all" || (s.hideUi === "url" && s.hideBookmarks) ? BOOKMARKS : "")
+    + (s.hideUi === "all" || s.hideBookmarks ? BOOKMARKS : "")
     + (tabs && s.hoverTabs ? HOVER : "");
   for (const w of await browser.windows.getAll()) {
     await browser.windows.update(w.id, { titlePreface: mark }).catch(console.error);
@@ -131,7 +131,7 @@ markWindows();
 // Issue de secours au clavier : réaffiche toujours tout, sans jamais masquer.
 browser.commands.onCommand.addListener(async (name) => {
   if (name !== "toggle-ui") return;
-  await browser.storage.local.set({ hideUi: "none" });
+  await browser.storage.local.set({ hideUi: "none", hideBookmarks: false });
   await markWindows();
 });
 

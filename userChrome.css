@@ -1,20 +1,40 @@
 /*
-  Glisse-onglets : masque la barre d'onglets native quand l'option est activée.
-
-  Installation (macOS, Windows, Linux) :
-  1. about:config > toolkit.legacyUserProfileCustomizations.stylesheets > true
-  2. about:support > « Dossier de profil » > Ouvrir
-  3. Créez-y un dossier « chrome » et placez-y ce fichier.
-     Si vous avez déjà un userChrome.css, collez ce bloc À LA FIN du vôtre.
-  4. Quittez Firefox puis relancez-le.
+  Glisse-onglets : masque les barres choisies dans les réglages de l'extension.
+  Alt + Maj + U (Option + Maj + U sur Mac) réaffiche tout.
+  Si vous avez déjà un userChrome.css, ajoutez ce contenu à la fin.
 */
 
-/* Barre horizontale (en haut, ou déplacée en bas) */
-:root[titlepreface*="\2063"] #TabsToolbar {
+/* Liste des onglets : horizontale ou verticale */
+:root[titlepreface*="\2063"] #TabsToolbar,
+:root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #vertical-tabs,
+:root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #tabbrowser-tabs,
+:root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #sidebar-container,
+:root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #sidebar-main,
+:root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #sidebar-launcher-splitter {
   display: none !important;
 }
 
-/* Onglets verticaux, à gauche ou à droite, larges ou en icônes */
-:root[titlepreface*="\2063"] #sidebar-main {
+/* Survol : une fine bande à gauche, qui s'ouvre sous la souris */
+:root[titlepreface*="\2063"][titlepreface*="\2061"] :is(#sidebar-container, #sidebar-main:not(#sidebar-container *)) {
+  position: relative !important;
+  z-index: 10 !important;
+  min-width: 6px !important;
+  max-width: 6px !important;
+  overflow: hidden !important;
+  background: var(--toolbar-bgcolor, Canvas) !important;
+}
+:root[titlepreface*="\2063"][titlepreface*="\2061"] :is(#sidebar-container, #sidebar-main:not(#sidebar-container *)):hover {
+  min-width: 260px !important;
+  max-width: 260px !important;
+  margin-right: -254px !important;
+}
+
+/* Barre d'adresse et ses icônes */
+:root[titlepreface*="\2064"] #nav-bar {
+  display: none !important;
+}
+
+/* « Tout » : la barre personnelle (marque-pages) aussi */
+:root[titlepreface*="\2062"] #PersonalToolbar {
   display: none !important;
 }

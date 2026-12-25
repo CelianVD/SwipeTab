@@ -43,7 +43,7 @@
   "commands": {
     "toggle-ui": {
       "suggested_key": {
-        "default": "Alt+Shift+H"
+        "default": "Alt+Shift+U"
       },
       "description": "Réafficher toutes les barres de Firefox"
     }
