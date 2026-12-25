@@ -23,7 +23,7 @@ function hexToHsl(hex) {
 
 function render(skip) {
   const { mode, blur, dim, color } = settings, isBlur = mode === "blur";
-  for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey"]) document.querySelector(`[name=${k}][value="${settings[k]}"]`).checked = true;
+  for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey", "hideUi"]) document.querySelector(`[name=${k}][value="${settings[k]}"]`).checked = true;
   $("blurBox").hidden = !isBlur;
   $("colorBox").hidden = isBlur;
   $("blur").value = blur; $("blurOut").textContent = `${blur} px`;
@@ -31,7 +31,7 @@ function render(skip) {
   for (const k of ["size", "gap", "radius", "step", "padStep"]) {
     $(k).value = settings[k]; $(`${k}Out`).textContent = `${settings[k]} px`;
   }
-  for (const k of ["titles", "gesture", "invert", "wheel", "hideTabs"]) $(k).checked = settings[k];
+  for (const k of ["titles", "gesture", "invert", "wheel"]) $(k).checked = settings[k];
   $("wheelBox").hidden = !settings.wheel;
   for (const m of document.querySelectorAll(".mod")) m.textContent = MODS[settings.moveKey].label;
   $("wheelOff").hidden = settings.speed !== 0;
@@ -116,8 +116,8 @@ for (const c of ["#6ea8ff", "#ffffff", "#22c55e", "#facc15", "#f97316", "#ef4444
   $("accents").append(b);
 }
 for (const k of ["size", "gap", "radius", "step", "padStep"]) $(k).oninput = (e) => set({ [k]: +e.target.value });
-for (const k of ["titles", "gesture", "invert", "wheel", "hideTabs"]) $(k).onchange = (e) => set({ [k]: e.target.checked });
-for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey"])
+for (const k of ["titles", "gesture", "invert", "wheel"]) $(k).onchange = (e) => set({ [k]: e.target.checked });
+for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey", "hideUi"])
   document.querySelectorAll(`[name=${k}]`).forEach((r) => r.onchange = () => set({ [k]: k === "speed" ? +r.value : r.value }));
 $("blur").oninput = (e) => set({ blur: +e.target.value });
 $("dim").oninput = (e) => set({ dim: +e.target.value });

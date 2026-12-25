@@ -9,8 +9,9 @@
 
 <section class="slim">
   <label class="row"><span>Geste <span class="mod">Alt</span> + souris</span><input type="checkbox" role="switch" id="gesture"></label>
-  <label class="row"><span>Masquer la barre d’onglets</span><input type="checkbox" role="switch" id="hideTabs"></label>
-  <p class="help">Nécessite le fichier userChrome.css fourni (voir ses instructions).</p>
+  <div class="label" id="hideUiLabel">Masquer dans Firefox</div>
+  <div class="tabs grid2" role="radiogroup" aria-labelledby="hideUiLabel"><label><input type="radio" name="hideUi" value="none"><span>Rien</span></label><label><input type="radio" name="hideUi" value="tabs"><span>Onglets</span></label><label><input type="radio" name="hideUi" value="url"><span>Barre d’adresse</span></label><label><input type="radio" name="hideUi" value="all"><span>Tout</span></label></div>
+  <p class="help">Nécessite userChrome.css. Alt + Maj + H réaffiche tout.</p>
 </section>
 
 <section>

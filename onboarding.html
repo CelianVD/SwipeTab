@@ -96,7 +96,7 @@
   <p>Merci et bonne navigation. Les touches et l’apparence se changent avec le bouton de l’extension.</p>
   <button class="btn main" id="done">Terminer et fermer ces onglets</button>
   <details>
-  <summary>Envie de masquer la barre d’onglets ? (facultatif)</summary>
+  <summary>Envie de masquer des barres de Firefox ? (facultatif)</summary>
   <p>Firefox n’autorise pas les extensions à le faire seules. Il faut installer une fois un petit fichier, <code>userChrome.css</code>.</p>
 <div class="window" id="demo" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="page"></div></div>
 
@@ -113,7 +113,7 @@
     <a class="btn main" href="userChrome.css" download="userChrome.css">Télécharger userChrome.css</a></li>
   <li>Quittez complètement Firefox avec <b id="quit"></b>, puis relancez-le.</li>
   <li>Revenez à cette étape (réglages, « Revoir la présentation ») et activez :<br>
-    <label><input type="checkbox" id="hideTabs">Masquer la barre d’onglets</label></li>
+    <label>Masquer : <select id="hideUi"><option value="none">Rien</option><option value="tabs">Onglets</option><option value="url">Barre d’adresse</option><option value="all">Tout</option></select></label><span class="muted">Alt + Maj + H (Option + Maj + H sur Mac) réaffiche tout.</span></li>
 </ol>
 <p>La barre est toujours là ? Vérifiez que le réglage de l’étape 1 est sur <code>true</code>, que le fichier s’appelle bien <code>userChrome.css</code> (pas <code>.txt</code>) et que Firefox a été quitté. Les boutons de fenêtre ont disparu ? Activez « Barre de titre » dans « Personnaliser la barre d’outils ».</p>
   </details>

@@ -1,12 +1,51 @@
 {
   "manifest_version": 2,
   "name": "Glisse-onglets",
-  "version": "1.8",
+  "version": "1.9",
   "description": "Une touche + la souris ou le pavé tactile pour changer d'onglet (Alt / Option par défaut).",
-  "permissions": ["<all_urls>", "tabs", "storage", "browserSettings", "sessions"],
-  "browser_action": { "default_title": "Glisse-onglets", "default_popup": "popup.html" },
-  "background": { "scripts": ["background.js"] },
-  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["settings.js", "content.js"], "run_at": "document_start" }],
-  "web_accessible_resources": ["overlay.html", "grid.html"],
-  "browser_specific_settings": { "gecko": { "id": "glisse-onglets@local" } }
+  "permissions": [
+    "<all_urls>",
+    "tabs",
+    "storage",
+    "browserSettings",
+    "sessions"
+  ],
+  "browser_action": {
+    "default_title": "Glisse-onglets",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    "overlay.html",
+    "grid.html"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "glisse-onglets@local"
+    }
+  },
+  "commands": {
+    "toggle-ui": {
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
+      "description": "Réafficher ou masquer les barres de Firefox"
+    }
+  }
 }

@@ -30,11 +30,11 @@ function render(s) {
   const q = document.querySelector('[data-step="3"] .mod');
   q.textContent = shortcutLabel(s.shortcut).slice(0, -1).replace(/[ +]+$/, "");
   document.querySelector(".undo").textContent = IS_MAC ? "⌘ Z" : "Ctrl + Z";
-  $("hideTabs").checked = s.hideTabs;
-  $("demo").classList.toggle("hidden", s.hideTabs);
+  $("hideUi").value = s.hideUi;
+  $("demo").classList.toggle("hidden", s.hideUi === "tabs" || s.hideUi === "all");
 }
 const load = () => browser.storage.local.get(DEFAULTS).then(render);
-$("hideTabs").onchange = (e) => browser.storage.local.set({ hideTabs: e.target.checked });
+$("hideUi").onchange = (e) => browser.storage.local.set({ hideUi: e.target.value });
 browser.storage.onChanged.addListener(load);
 load();
 
