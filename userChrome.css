@@ -5,7 +5,7 @@
 */
 
 /* Liste des onglets : horizontale ou verticale */
-:root[titlepreface*="\2063"] #TabsToolbar,
+:root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #TabsToolbar,
 :root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #vertical-tabs,
 :root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #tabbrowser-tabs,
 :root[titlepreface*="\2063"]:not([titlepreface*="\2061"]) #sidebar-container,
@@ -21,12 +21,42 @@
   min-width: 6px !important;
   max-width: 6px !important;
   overflow: hidden !important;
-  background: var(--toolbar-bgcolor, Canvas) !important;
+  /* Couleurs, image et texte du thème Firefox actif */
+  background-color: var(--lwt-accent-color, var(--toolbox-bgcolor, -moz-dialog)) !important;
+  background-image: var(--lwt-header-image, none) !important;
+  background-position: left top !important;
+  color: var(--lwt-text-color, var(--toolbox-textcolor, -moz-dialogtext)) !important;
 }
 :root[titlepreface*="\2063"][titlepreface*="\2061"] :is(#sidebar-container, #sidebar-main:not(#sidebar-container *)):hover {
   min-width: 260px !important;
   max-width: 260px !important;
   margin-right: -254px !important;
+  /* Bords arrondis côté page */
+  border-radius: 0 14px 14px 0 !important;
+  box-shadow: 4px 0 18px rgb(0 0 0 / .3) !important;
+}
+
+/* Onglets en haut : même survol, la bande est au bord supérieur */
+:root[titlepreface*="\2063"][titlepreface*="\2061"]:has(#TabsToolbar #tabbrowser-tabs) #navigator-toolbox {
+  position: relative !important;
+  z-index: 10 !important;
+}
+:root[titlepreface*="\2063"][titlepreface*="\2061"]:has(#TabsToolbar #tabbrowser-tabs) #TabsToolbar {
+  position: relative !important;
+  z-index: 10 !important;
+  min-height: 6px !important;
+  max-height: 6px !important;
+  overflow: hidden !important;
+  background-color: var(--lwt-accent-color, var(--toolbox-bgcolor, -moz-dialog)) !important;
+  background-image: var(--lwt-header-image, none) !important;
+  color: var(--lwt-text-color, var(--toolbox-textcolor, -moz-dialogtext)) !important;
+}
+:root[titlepreface*="\2063"][titlepreface*="\2061"]:has(#TabsToolbar #tabbrowser-tabs) #TabsToolbar:hover {
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin-bottom: -38px !important;
+  border-radius: 0 0 14px 14px !important;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .3) !important;
 }
 
 /* Barre d'adresse et ses icônes */

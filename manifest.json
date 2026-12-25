@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Glisse-onglets",
-  "version": "1.10",
+  "version": "1.11",
   "description": "Une touche + la souris ou le pavé tactile pour changer d'onglet (Alt / Option par défaut).",
   "permissions": [
     "<all_urls>",
