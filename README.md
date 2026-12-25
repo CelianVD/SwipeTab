@@ -15,7 +15,9 @@
 
 - **Toutes les miniatures** de la fenêtre, à parcourir comme avec Alt+Tab.
 - **Gestion des onglets** : fermer, rouvrir, épingler.
-- **Groupes de Firefox** : un rectangle avec les mini-onglets, le nom et la couleur du groupe. Cliquez pour l’ouvrir.
+- **Groupes de Firefox** : un rectangle avec les mini-onglets, le nom et la couleur du groupe. Cliquez sur un mini-onglet pour y aller directement.
+- **Plus de 4 onglets** : la dernière case affiche `+X` et déplie le groupe (au clavier : `Entrée` ou `↓`).
+- **Renommer un groupe** : cliquez sur son nom, tapez, puis validez avec `Entrée`.
 - **Glisser-déposer** (en gardant `Alt` enfoncée pour commencer) :
   - sur les bords d’une miniature, pour réorganiser ;
   - au milieu d’un onglet, pour créer un groupe ;

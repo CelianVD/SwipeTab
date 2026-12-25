@@ -35,7 +35,14 @@
   .badge { display: inline-block; max-width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; padding: 3px 12px; border-radius: 6px; color: #fff; font-weight: 600; text-shadow: none; }
   .count { display: inline-block; margin-left: 8px; vertical-align: middle; opacity: .75; }
   .no-titles .group .name { display: block; }
-  button.dragging { opacity: .3; }
+  .dragging { opacity: .3; }
+  .mini { position: relative; cursor: pointer; }
+  .mini:not(.more):hover { outline: 3px solid var(--accent, #6ea8ff); }
+  .badge { cursor: text; }
+  .rename { position: fixed; z-index: 6; box-sizing: border-box; padding: 5px 10px; border: 2px solid var(--accent, #6ea8ff); border-radius: 8px; background: #171a21; color: #fff; font: 600 14px system-ui, sans-serif; text-align: center; -moz-user-select: text; user-select: text; }
+  .mini.ghost { position: fixed; z-index: 5; opacity: .85; pointer-events: none; }
+  .mini.drop-before::after { left: -6px; }
+  .mini.drop-after::after { right: -6px; }
   button.ghost { position: fixed; z-index: 5; margin: 0; opacity: .85; pointer-events: none; animation: none; transition: none; }
   button.drop-into { transform: scale(1.1); }
   button.drop-into .view { outline: 5px dashed var(--accent, #6ea8ff); }

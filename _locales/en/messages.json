@@ -376,5 +376,8 @@
   },
   "copyFailed": {
     "message": "Copy failed: select the text"
+  },
+  "renameGroup": {
+    "message": "Rename group"
   }
 }

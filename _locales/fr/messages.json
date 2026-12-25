@@ -376,5 +376,8 @@
   },
   "copyFailed": {
     "message": "Copie impossible : sélectionnez le texte"
+  },
+  "renameGroup": {
+    "message": "Renommer le groupe"
   }
 }

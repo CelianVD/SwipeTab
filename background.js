@@ -82,6 +82,10 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
     await refresh(win, s);
     return true;
   }
+  if (msg.type === "rename") {
+    await browser.tabGroups.update(msg.groupId, { title: msg.title });
+    return true;
+  }
   if (msg.type === "drop") {
     try { await drop(win, msg); } catch (e) { console.error(e); }
     await refresh(win, s);
