@@ -40,6 +40,10 @@ function badge(groupId) {
   const b = el("span", "badge", title || t("group"));
   b.style.background = GROUP_COLORS[color] || GROUP_COLORS.gray;
   if (color === "yellow") b.style.color = "#111318";
+  // Un clic sur le nom le modifie.
+  b.title = t("renameGroup");
+  b.onpointerdown = (e) => e.stopPropagation();
+  b.onclick = (e) => { e.stopPropagation(); rename(b, groupId); };
   return b;
 }
 
@@ -61,11 +65,20 @@ function makeCard(item, delay) {
     card.style.setProperty("--group", color);
     const shown = item.tabs.length > 4 ? 3 : item.tabs.length;
     for (const tab of item.tabs.slice(0, shown)) {
+      // Un clic sur un mini-onglet l'ouvre directement.
       const mini = el("div", "mini");
+      mini.item = { tab };
+      mini.title = tab.title;
       mini.append(picture(tab));
+      mini.onclick = (e) => { e.stopPropagation(); if (!dragged) go(card, tab, mini); };
       view.append(mini);
     }
-    if (item.tabs.length > 4) view.append(el("div", "mini more", `+${item.tabs.length - shown}`));
+    // Au-delà de 4, la dernière case « +X » déplie le groupe.
+    if (item.tabs.length > 4) {
+      const more = el("div", "mini more", `+${item.tabs.length - shown}`);
+      more.onclick = (e) => { e.stopPropagation(); activate(card); };
+      view.append(more);
+    }
     name.append(badge(item.group), el("span", "count", String(item.tabs.length)));
   } else {
     view.append(picture(item.tab));
@@ -80,7 +93,7 @@ function makeCard(item, delay) {
   }
   card.style.animationDelay = `${delay}ms`;
   if (delay < 0) card.style.animation = "none";
-  card.onclick = () => activate(card);
+  if (item.tab) card.onclick = () => activate(card);
   card.onfocus = () => { sel = cards.indexOf(card); };
   card.onpointerdown = (e) => startDrag(e, card);
   return card;
@@ -141,6 +154,36 @@ function closeGroup() {
   render(key);
 }
 
+// Champ posé par-dessus le nom. Entrée ou clic ailleurs : valider. Échap : annuler.
+function rename(label, groupId) {
+  if (chosen || busy || dragged) return;
+  sticky = true; // on peut relâcher Alt pour taper
+  const r = label.getBoundingClientRect(), input = el("input", "rename");
+  const width = Math.max(r.width + 40, 180);
+  input.value = data.groups[groupId].title || "";
+  input.placeholder = t("group");
+  input.style.cssText = `left:${r.left + (r.width - width) / 2}px;top:${r.top - 4}px;width:${width}px`;
+  let done = false;
+  const finish = async (save) => {
+    if (done) return;
+    done = true;
+    input.remove();
+    if (save) await change(async () => {
+      await send({ type: "rename", groupId, title: input.value.trim() });
+      await reload(`g${groupId}`);
+    });
+    else cards[sel]?.focus();
+  };
+  input.onkeydown = (e) => {
+    e.stopPropagation();
+    if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); finish(e.key === "Enter"); }
+  };
+  input.onblur = () => finish(true);
+  document.body.append(input);
+  input.focus();
+  input.select();
+}
+
 // Retour à l'onglet de départ : sa miniature grandit jusqu'à remplir la page.
 function back() {
   if (open_ !== null) return closeGroup();
@@ -156,10 +199,20 @@ async function close() {
 }
 
 // La miniature choisie grandit jusqu'à remplir la page, puis on change d'onglet.
-async function go(card, tab) {
+async function go(card, tab, view) {
   if (chosen) return;
   chosen = true;
-  const view = card.querySelector(".view");
+  // Dans un groupe, c'est le mini-onglet visé qui grandit, jamais le rectangle entier.
+  view = view || (card.item.group === undefined ? card.querySelector(".view")
+    : [...card.querySelectorAll(".mini:not(.more)")].find((m) => m.item.tab === tab));
+  if (!view) { // onglet caché derrière « +X » : simple fondu
+    await send({ type: "go", index: data.tabs.indexOf(tab) });
+    return close();
+  }
+  // La miniature ne doit pas être rognée par ses conteneurs pendant l'animation.
+  for (let p = view.parentElement; p && p !== document.body; p = p.parentElement) p.style.overflow = "visible";
+  view.style.position = "relative";
+  view.style.zIndex = 2;
   card.style.zIndex = 1;
   card.style.animation = "none";
   card.style.transition = "none";
@@ -167,9 +220,11 @@ async function go(card, tab) {
   const r = view.getBoundingClientRect();
   const x = innerWidth / 2 - (r.left + r.width / 2), y = innerHeight / 2 - (r.top + r.height / 2);
   view.style.outline = "none";
-  await view.animate(
+  const zoom = view.animate(
     { transform: ["none", `translate(${x}px, ${y}px) scale(${innerWidth / r.width})`], borderRadius: [`${prefs.radius}px`, "0px"] },
-    { duration: ms(300), easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }).finished;
+    { duration: ms(300), easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+  // Sans attendre indéfiniment une animation interrompue.
+  await Promise.race([zoom.finished.catch(() => {}), new Promise((r) => setTimeout(r, 600))]);
   await send({ type: "go", index: data.tabs.indexOf(tab) });
   parent.postMessage("glisse-close", "*");
 }
@@ -240,7 +295,8 @@ function moveRow(dir) {
 // Glisser-déposer (ordre « Barre d'onglets » seulement).
 function startDrag(e, card) {
   if (e.button !== 0 || data.recent || chosen || busy || e.target.closest(".close, .pin")) return;
-  drag = { card, x: e.clientX, y: e.clientY };
+  // On peut aussi glisser un mini-onglet hors de son groupe.
+  drag = { card: e.target.closest(".mini:not(.more)") || card, x: e.clientX, y: e.clientY };
 }
 
 // Où tomberait la miniature : bords = avant / après, milieu = grouper.
@@ -251,13 +307,20 @@ function dropAt(x, y) {
     const r = box.getBoundingClientRect();
     if (x < r.left || x > r.right || y < r.top || y > r.bottom) return { where: "out" };
   }
-  const over = document.elementFromPoint(x, y)?.closest(".card");
-  if (!over || over === card || !cards.includes(over)) return null;
-  const a = card.item, b = over.item;
+  const a = card.item, hit = document.elementFromPoint(x, y);
+  // Entre mini-onglets d'un même groupe : réorganiser.
+  let over = hit?.closest(".mini:not(.more)");
+  if (!over || !a.tab || over.item.tab.groupId !== a.tab.groupId) {
+    over = hit?.closest(".card");
+    if (!over || !cards.includes(over)) return null;
+    if (over.item.group !== undefined && over.item.group === a.tab?.groupId) return null;
+  }
+  if (over === card) return null;
+  const b = over.item;
   const pinned = (i) => !!(i.tab && i.tab.pinned);
   if (pinned(a) !== pinned(b)) return null;
   const r = over.getBoundingClientRect(), f = (x - r.left) / r.width;
-  const canGroup = a.tab && !pinned(a) && open_ === null;
+  const canGroup = a.tab && !pinned(a) && open_ === null && !over.classList.contains("mini");
   const where = canGroup && f > 0.25 && f < 0.75 ? "into" : f < 0.5 ? "before" : "after";
   return { over, where };
 }
@@ -278,6 +341,7 @@ function endDrag() {
 
 addEventListener("pointermove", (e) => {
   if (!drag) return;
+  if (!(e.buttons & 1)) return endDrag(); // bouton relâché hors de la vue
   if (!drag.ghost) {
     if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
     // Après un glissement, relâcher Alt ne ferme plus la vue.
@@ -287,6 +351,7 @@ addEventListener("pointermove", (e) => {
     drag.ghost = drag.card.cloneNode(true);
     drag.ghost.classList.add("ghost");
     drag.ghost.style.width = `${drag.card.offsetWidth}px`;
+    drag.ghost.style.height = `${drag.card.offsetHeight}px`;
     document.body.append(drag.ghost);
     drag.card.classList.add("dragging");
   }
@@ -346,9 +411,13 @@ Promise.all([send({ type: "data" }), browser.storage.local.get(DEFAULTS)]).then(
   document.documentElement.style.opacity = 1;
   document.documentElement.animate({ opacity: [0, 1] }, { duration: ms(200), easing: "ease-out" });
   parent.postMessage("glisse-grid-ready", "*");
+}).catch((e) => { // en cas d'erreur, ne pas rester bloqué sur une page grise
+  console.error(e);
+  parent.postMessage("glisse-close", "*");
 });
 
 addEventListener("keydown", (e) => {
+  if (e.target.matches?.("input")) return;
   if (e.key === "Escape") { e.preventDefault(); if (drag) endDrag(); else back(); }
   else if (e.key === "Enter") { e.preventDefault(); if (!e.repeat && cards[sel]) activate(cards[sel]); }
   else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (!e.repeat) closeTab(cards[sel]); }
@@ -361,7 +430,14 @@ addEventListener("keydown", (e) => {
   else if (e.key === "ArrowUp") { e.preventDefault(); moveRow(-1); }
 });
 // Alt relâché : on va sur la sélection (comme Alt+Tab). Sur un groupe : son dernier onglet utilisé.
+// Dernière position de la souris dans la vue (null tant qu’elle n’a pas bougé).
+let mouse = null;
+addEventListener("pointermove", (e) => { mouse = { x: e.clientX, y: e.clientY }; });
 function commit() {
+  // Alt relâché sur le nom d'un groupe : on le renomme au lieu de quitter la vue.
+  const label = mouse && document.elementFromPoint(mouse.x, mouse.y)?.closest(".badge");
+  if (label && !chosen && !drag && !sticky) return label.click();
+  if (document.querySelector(".rename")) return;
   const card = cards[sel];
   if (!card || drag || sticky) return;
   const { item } = card;
@@ -381,6 +457,13 @@ addEventListener("message", (e) => {
     if (e.data.released) commit();
   }
 });
+
+// Pendant la saisie d'un nom, un clic ailleurs valide seulement.
+let swallow = false;
+addEventListener("pointerdown", (e) => {
+  swallow = !!document.querySelector(".rename") && !e.target.closest(".rename");
+}, true);
+addEventListener("click", (e) => { if (swallow) { swallow = false; e.stopPropagation(); } }, true);
 
 // Clic à côté des miniatures : même retour.
 addEventListener("click", (e) => {

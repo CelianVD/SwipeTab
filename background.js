@@ -7,6 +7,8 @@ async function capture(windowId) {
   if (restoring.has(windowId)) return;
   try {
     const [tab] = await browser.tabs.query({ active: true, windowId });
+    // Jamais de photo pendant que la vue couvre la page : la miniature serait grise.
+    if (tab && await browser.tabs.sendMessage(tab.id, { type: "covered" }).catch(() => false)) return;
     const img = await browser.tabs.captureVisibleTab(windowId, { format: "jpeg", quality: 92 });
     const [now] = await browser.tabs.query({ active: true, windowId });
     if (tab && now && tab.id === now.id) shots.set(tab.id, img);
@@ -14,7 +16,11 @@ async function capture(windowId) {
 }
 const later = (windowId) => setTimeout(() => capture(windowId), 300);
 
-browser.tabs.onActivated.addListener(({ windowId }) => later(windowId));
+browser.tabs.onActivated.addListener(({ windowId, previousTabId }) => {
+  // En quittant un onglet, on y referme la vue (sauf pendant une réouverture).
+  if (previousTabId && !restoring.has(windowId)) browser.tabs.sendMessage(previousTabId, { type: "close-grid" }).catch(() => {});
+  later(windowId);
+});
 browser.tabs.onUpdated.addListener((id, info, tab) => {
   if (info.status === "complete" && tab.active) later(tab.windowId);
 });
