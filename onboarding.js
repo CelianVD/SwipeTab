@@ -42,7 +42,23 @@ load();
 const step = Math.min(4, Number(location.hash.slice(1)) || 1);
 const PAGE = browser.runtime.getURL("onboarding.html");
 document.querySelector(`[data-step="${step}"]`).hidden = false;
-$("count").textContent = `Étape ${step} sur 4`;
+for (let i = 1; i <= 4; i++) $("count").append(Object.assign(document.createElement("i"), { className: i === step ? "now" : "" }));
+
+// Les animations démarrent quand on arrive sur l'onglet, pas pendant qu'il est caché.
+function enter() {
+  if (document.hidden || document.body.classList.contains("on")) return;
+  document.body.classList.add("on");
+  if (step < 4) return;
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("span");
+    c.className = "confetti";
+    c.style.cssText = `left:${Math.random() * 100}vw;background:hsl(${Math.random() * 360} 85% 62%);animation-delay:${Math.random() * 1.2}s`;
+    c.onanimationend = () => c.remove();
+    document.body.append(c);
+  }
+}
+addEventListener("visibilitychange", enter);
+enter();
 document.title = `Étape ${step} · Glisse-onglets`;
 $("skip").hidden = step === 4;
 

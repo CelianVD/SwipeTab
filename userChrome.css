@@ -11,7 +11,7 @@
 
 /* Barre horizontale (en haut, ou déplacée en bas) */
 :root[titlepreface*="\2063"] #TabsToolbar {
-  visibility: collapse !important;
+  display: none !important;
 }
 
 /* Onglets verticaux, à gauche ou à droite, larges ou en icônes */
