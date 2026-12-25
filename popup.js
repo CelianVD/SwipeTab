@@ -183,3 +183,15 @@ browser.storage.local.get(DEFAULTS).then((saved) => { settings = saved;
   render();
   requestAnimationFrame(() => document.documentElement.classList.add("ready"));
 });
+
+// Position des onglets : c'est un réglage de Firefox, on le lit et on le modifie directement.
+const positions = document.querySelectorAll("[name=position]");
+async function showPosition() {
+  const { value } = await browser.browserSettings.verticalTabs.get({});
+  for (const r of positions) r.checked = r.value === (value ? "left" : "top");
+}
+for (const r of positions) r.onchange = async () => {
+  await browser.browserSettings.verticalTabs.set({ value: r.value === "left" });
+  showPosition();
+};
+showPosition();

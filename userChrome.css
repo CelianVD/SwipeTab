@@ -14,8 +14,15 @@
   display: none !important;
 }
 
+/* Onglets en haut : la barre latérale (IA, historique…) est masquée elle aussi */
+:root[titlepreface*="\2063"]:has(#TabsToolbar #tabbrowser-tabs) #sidebar-container,
+:root[titlepreface*="\2063"]:has(#TabsToolbar #tabbrowser-tabs) #sidebar-main,
+:root[titlepreface*="\2063"]:has(#TabsToolbar #tabbrowser-tabs) #sidebar-launcher-splitter {
+  display: none !important;
+}
+
 /* Survol : une fine bande à gauche, qui s'ouvre sous la souris */
-:root[titlepreface*="\2063"][titlepreface*="\2061"] :is(#sidebar-container, #sidebar-main:not(#sidebar-container *)) {
+:root[titlepreface*="\2063"][titlepreface*="\2061"]:not(:has(#TabsToolbar #tabbrowser-tabs)) :is(#sidebar-container, #sidebar-main:not(#sidebar-container *)) {
   position: relative !important;
   z-index: 10 !important;
   min-width: 6px !important;
@@ -27,7 +34,7 @@
   background-position: left top !important;
   color: var(--lwt-text-color, var(--toolbox-textcolor, -moz-dialogtext)) !important;
 }
-:root[titlepreface*="\2063"][titlepreface*="\2061"] :is(#sidebar-container, #sidebar-main:not(#sidebar-container *)):hover {
+:root[titlepreface*="\2063"][titlepreface*="\2061"]:not(:has(#TabsToolbar #tabbrowser-tabs)) :is(#sidebar-container, #sidebar-main:not(#sidebar-container *)):hover {
   min-width: 260px !important;
   max-width: 260px !important;
   margin-right: -254px !important;
@@ -40,28 +47,45 @@
 :root[titlepreface*="\2063"][titlepreface*="\2061"]:has(#TabsToolbar #tabbrowser-tabs) #navigator-toolbox {
   position: relative !important;
   z-index: 10 !important;
+  -moz-window-dragging: no-drag !important;
 }
 :root[titlepreface*="\2063"][titlepreface*="\2061"]:has(#TabsToolbar #tabbrowser-tabs) #TabsToolbar {
   position: relative !important;
   z-index: 10 !important;
-  min-height: 6px !important;
-  max-height: 6px !important;
+  -moz-window-dragging: no-drag !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
   overflow: hidden !important;
   background-color: var(--lwt-accent-color, var(--toolbox-bgcolor, -moz-dialog)) !important;
   background-image: var(--lwt-header-image, none) !important;
   color: var(--lwt-text-color, var(--toolbox-textcolor, -moz-dialogtext)) !important;
 }
 :root[titlepreface*="\2063"][titlepreface*="\2061"]:has(#TabsToolbar #tabbrowser-tabs) #TabsToolbar:hover {
+  height: 44px !important;
   min-height: 44px !important;
   max-height: 44px !important;
-  margin-bottom: -38px !important;
   border-radius: 0 0 14px 14px !important;
   box-shadow: 0 4px 18px rgb(0 0 0 / .3) !important;
 }
+/* Au repos : onglets invisibles, boutons de la fenêtre conservés */
+:root[titlepreface*="\2063"][titlepreface*="\2061"]:has(#TabsToolbar #tabbrowser-tabs) #TabsToolbar:not(:hover) > *:not(.titlebar-buttonbox-container) {
+  opacity: 0 !important;
+}
 
 /* Barre d'adresse et ses icônes */
-:root[titlepreface*="\2064"] #nav-bar {
-  display: none !important;
+/* Repliée et non supprimée : Ctrl + L la fait réapparaître, et un onglet vide la garde affichée */
+:root[titlepreface*="\2064"] #nav-bar:not(:focus-within):not(:has(#urlbar[pageproxystate="invalid"])) {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding-block: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+:root[titlepreface*="\2064"] #nav-bar:not(:focus-within):not(:has(#urlbar[pageproxystate="invalid"])) #urlbar {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* « Tout » : la barre personnelle (marque-pages) aussi */
