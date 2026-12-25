@@ -1,0 +1,48 @@
+name: Proposer une idée
+description: Suggérer une amélioration ou une nouvelle fonctionnalité
+title: "[Idée] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci pour votre idée ! Pensez à vérifier qu'elle n'existe pas déjà dans les [issues](https://github.com/CelianVD/SwitchTab/issues). Une idée petite et ciblée avance plus vite qu'une grosse refonte.
+  - type: textarea
+    id: need
+    attributes:
+      label: Quel est le besoin ?
+      description: Décrivez le problème ou la gêne, avant de parler de la solution.
+      placeholder: "Quand je …, je voudrais pouvoir …, parce que …"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Votre idée de solution
+      description: Comment imaginez-vous que cela fonctionne ? Une maquette ou un exemple est le bienvenu.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
+      description: Avez-vous pensé à d'autres façons de résoudre ce besoin ?
+  - type: dropdown
+    id: size
+    attributes:
+      label: Taille du changement
+      description: En cas de gros changement, mieux vaut en discuter ici avant d'écrire du code.
+      options:
+        - Petit (un réglage, un détail)
+        - Moyen (une nouvelle option ou un nouvel écran)
+        - Gros (refonte ou changement de comportement)
+    validations:
+      required: true
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Voulez-vous le développer ?
+      options:
+        - Non, je laisse faire
+        - Oui, je peux proposer une pull request
+        - Oui, avec un peu d'aide
+    validations:
+      required: true

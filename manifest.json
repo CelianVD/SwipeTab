@@ -1,12 +1,64 @@
 {
   "manifest_version": 2,
   "name": "SwipeTab",
-  "version": "0.1",
-  "description": "Alt + souris vers la gauche ou la droite pour changer d'onglet.",
-  "permissions": ["<all_urls>", "tabs", "storage", "browserSettings"],
-  "browser_action": { "default_title": "SwipeTab", "default_popup": "popup.html" },
-  "background": { "scripts": ["background.js"] },
-  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["settings.js", "content.js"], "run_at": "document_start" }],
-  "web_accessible_resources": ["overlay.html", "grid.html"],
-  "browser_specific_settings": { "gecko": { "id": "swipetab@local" } }
+  "version": "0.5",
+  "description": "__MSG_description__",
+  "permissions": [
+    "<all_urls>",
+    "tabs",
+    "storage",
+    "browserSettings",
+    "sessions",
+    "tabGroups"
+  ],
+  "browser_action": {
+    "default_title": "SwipeTab",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    "overlay.html",
+    "grid.html"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "swipetab@celian",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "commands": {
+    "toggle-ui": {
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      },
+      "description": "__MSG_restoreCommand__"
+    }
+  },
+  "default_locale": "en",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  }
 }

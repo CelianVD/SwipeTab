@@ -9,7 +9,7 @@ function placeholder(t) {
     icon.src = t.icon;
     box.append(icon);
   }
-  name.textContent = /^about:(newtab|home)/.test(t.url) ? "Nouvel onglet" : t.title;
+  name.textContent = /^about:(newtab|home)/.test(t.url) ? browser.i18n.getMessage("newTab") : t.title;
   box.append(name);
   return box;
 }

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="obTitle">Bienvenue dans SwipeTab</title>
+<style>
+  :root { --accent: #5b5bf0; --pink: #ec5fa4; --bg: #f7f6ff; --card: #ffffffd9; --text: #17152b; --soft: #625f7a; --line: #2b217020; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #938fff; --pink: #ff7fbb; --bg: #0e0d1a; --card: #1b1930d9; --text: #f4f3ff; --soft: #aeabc9; --line: #ffffff1c; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; padding: 6vh 20px 60px; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, sans-serif; text-align: center; overflow-x: hidden; }
+  body::before, body::after { content: ""; position: fixed; z-index: -1; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .28; background: var(--accent); top: -30vmax; left: -20vmax; animation: float 12s ease-in-out infinite alternate; }
+  body::after { background: var(--pink); top: auto; left: auto; bottom: -35vmax; right: -20vmax; animation-delay: -6s; }
+  main { max-width: 600px; margin: 0 auto; }
+  h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.12; letter-spacing: -.035em; margin: 20px 0 10px; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { color: var(--soft); margin: 8px 0; }
+  .do { color: var(--text); font-size: 19px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin: 22px 0 12px; box-shadow: 0 18px 50px #2b21701f; }
+  .muted { font-size: 14px; }
+  kbd, code { background: var(--card); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 8px; padding: 1px 8px; font-size: .85em; overflow-wrap: anywhere; }
+  button, .btn { display: inline-block; font: 600 14px system-ui, sans-serif; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 10px 18px; margin-top: 8px; cursor: pointer; text-decoration: none; transition: transform .15s; }
+  button:hover, .btn:hover { transform: translateY(-2px); }
+  .main { background: linear-gradient(90deg, var(--accent), var(--pink)); color: #fff; border: 0; }
+  button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+  .link { background: none; border: 0; color: var(--soft); text-decoration: underline; font-weight: 400; margin-top: 26px; }
+  #count { display: flex; justify-content: center; gap: 8px; }
+  #count i { width: 8px; height: 8px; border-radius: 9px; background: var(--line); }
+  #count i.now { width: 30px; background: var(--accent); }
+  .window { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); margin: 24px auto; max-width: 420px; box-shadow: 0 24px 60px #2b217026; }
+  .bar { position: relative; display: flex; gap: 6px; padding: 8px; height: 44px; overflow: hidden; border-bottom: 1px solid var(--line); transition: height .4s, padding .4s; }
+  .bar i { flex: 1; border-radius: 8px; background: var(--line); }
+  .bar b { position: absolute; top: 8px; bottom: 8px; left: 8px; width: calc((100% - 34px) / 4); border-radius: 8px; background: linear-gradient(90deg, var(--accent), var(--pink)); animation: tab 4s ease-in-out infinite; }
+  .page { height: 130px; display: grid; place-items: center; }
+  .hidden .bar { height: 0; padding-block: 0; border: 0; }
+  .mouse { width: 44px; height: 66px; border: 3px solid var(--text); border-radius: 24px; position: relative; animation: slide 4s ease-in-out infinite; }
+  .mouse::after { content: ""; position: absolute; left: 16px; top: 10px; width: 6px; height: 12px; border-radius: 4px; background: var(--accent); }
+  .still { animation: none; }
+  .still::after { animation: roll 1.3s ease-in infinite; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 70px); gap: 10px; }
+  .tiles i { height: 46px; border-radius: 10px; background: var(--line); animation: pick 4.5s infinite; }
+  .tiles i:nth-child(2) { animation-delay: .75s; } .tiles i:nth-child(3) { animation-delay: 1.5s; }
+  .ico { color: var(--pink); vertical-align: -.08em; }
+  .party { color: var(--accent); display: inline-block; animation: pop .8s cubic-bezier(.2,1.8,.4,1) both; }
+  .confetti { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; animation: fall 3.2s ease-in forwards; }
+  section > * { opacity: 0; }
+  .on section > * { animation: up .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  .on section > :nth-child(2) { animation-delay: .12s; } .on section > :nth-child(3) { animation-delay: .24s; }
+  .on section > :nth-child(4) { animation-delay: .36s; } .on section > :nth-child(n+5) { animation-delay: .48s; }
+  @keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes float { to { transform: translate(8vmax, 6vmax) scale(1.15); } }
+  @keyframes tab { 0%, 25% { transform: none; } 55%, 80% { transform: translateX(calc(100% + 6px)); } }
+  @keyframes slide { 0%, 25% { transform: translateX(50px); } 55%, 80% { transform: translateX(-50px); } }
+  @keyframes roll { to { transform: translateY(20px); opacity: 0; } }
+  @keyframes pick { 0%, 20% { background: var(--accent); transform: scale(1.12); } 30%, 100% { background: var(--line); transform: none; } }
+  @keyframes pop { from { transform: scale(0) rotate(-40deg); } }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .3; } }
+  details { text-align: left; margin-top: 30px; }
+  summary { cursor: pointer; font-weight: 600; text-align: center; }
+  li { margin-bottom: 18px; }
+  label { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+  input { width: 20px; height: 20px; accent-color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } section > * { opacity: 1; } .confetti { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<div id="count" aria-hidden="true"></div>
+
+<section data-step="1" hidden>
+  <h1 data-i18n="thanks">Merci d’avoir installé <span class="grad">SwipeTab</span> <svg viewBox="0 0 24 24" width=".8em" height=".8em" fill="currentColor" aria-hidden="true" class="ico"><path fill-rule="evenodd" d="M4.684 15.857c-2.281-3.58-1.922-5.852-.815-7.895 1.486-2.744 6.024-3.318 7.922 1.42.072.18.346.18.418 0 1.899-4.738 6.436-4.164 7.922-1.42 1.107 2.043 1.466 4.315-.815 7.895-.87 1.366-2.51 2.757-4.018 3.856a5.58 5.58 0 0 1-6.596 0c-1.508-1.099-3.148-2.49-4.018-3.856"/></svg></h1>
+  <p data-i18n="intro">Changez d’onglet d’un simple geste. Essayons ensemble, ça prend une minute.</p>
+  <div class="window" aria-hidden="true"><div class="bar"><b></b><i></i><i></i><i></i><i></i></div><div class="page"><div class="mouse"></div></div></div>
+  <p class="do" data-i18n="do1">Gardez <kbd class="mod">Alt</kbd> enfoncée, glissez la souris vers la <b class="dir">gauche</b>, puis relâchez.</p>
+  <p class="muted" data-i18n="touchpad">Sur un pavé tactile, déplacez simplement un doigt.</p>
+</section>
+
+<section data-step="2" hidden>
+  <h1 data-i18n="bravo">Bravo, <span class="grad" data-i18n="thatsIt">c’est ça !</span> <svg viewBox="0 0 24 24" width=".9em" height=".9em" fill="currentColor" aria-hidden="true" class="ico"><path fill-rule="evenodd" d="M12.647 16.859c-1.087 2.185-1.63 3.278-2.412 3.543a2 2 0 0 1-1.284 0c-.782-.265-1.325-1.358-2.412-3.543-1.156-.202-1.735-.302-1.876-.35-1.888-.626-1.801-3.326.123-3.831.144-.038.68-.097 1.753-.213 1.064-2.252 1.596-3.378 2.365-3.66a2 2 0 0 1 1.378 0c.77.282 1.301 1.408 2.365 3.66 1.176.114 1.765.172 1.91.208 1.958.49 2.038 3.246.11 3.849-.142.044-.768.142-2.02.337M14.294 9.114l-.25-.14c-.944-.531-1.416-.796-1.549-1.114a1 1 0 0 1 .081-.925c.186-.29.697-.47 1.718-.827.768-1.43 1.152-2.146 1.682-2.343a1.5 1.5 0 0 1 1.047 0c.53.197.915.912 1.683 2.343 1.021.358 1.532.537 1.718.827a1 1 0 0 1 .08.925c-.132.318-.604.583-1.547 1.113l-.251.141c-.79 1.39-1.184 2.085-1.726 2.269a1.5 1.5 0 0 1-.96 0c-.542-.183-.937-.879-1.726-2.269"/></svg></h1>
+  <p data-i18n="wheelToo">Même chose avec la molette, ou deux doigts sur le pavé tactile.</p>
+  <div class="window" aria-hidden="true"><div class="bar"><b></b><i></i><i></i><i></i><i></i></div><div class="page"><div class="mouse still"></div></div></div>
+  <p class="do" data-i18n="do2">Gardez <kbd class="mod">Alt</kbd> et faites un cran de molette vers le bas, ou balayez à deux doigts.</p>
+  <p class="muted" data-i18n="otherWay">Si rien ne bouge, essayez l’autre sens.</p>
+</section>
+
+<section data-step="3" hidden>
+  <h1 data-i18n="seeAll">Tout voir <span class="grad" data-i18n="atAGlance">d’un coup d’œil</span></h1>
+  <div class="window" aria-hidden="true"><div class="bar"><b></b><i></i><i></i><i></i><i></i></div><div class="page"><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <p class="do" data-i18n="do3">Gardez <kbd class="mod">Alt</kbd> et tapez <kbd id="key">Q</kbd>. Sans lâcher, allez sur l’onglet suivant avec <kbd>→</kbd>, puis relâchez.</p>
+  <p class="muted" data-i18n="tips">Dans cette vue, <kbd>P</kbd> épingle un onglet et <kbd class="undo">Ctrl + Z</kbd> rouvre celui que vous venez de fermer.</p>
+</section>
+
+<section data-step="4" hidden>
+  <div class="party" aria-hidden="true"><svg viewBox="0 0 24 24" width="84" height="84" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M17.635 18.143c.754 0 1.365.61 1.365 1.364 0 .658-.469 1.218-1.122 1.3a49 49 0 0 1-5.878.336c-2.659 0-4.704-.19-5.879-.337-.652-.08-1.12-.64-1.12-1.299 0-.753.61-1.364 1.364-1.364zM11.126 3.717a1 1 0 0 1 1.748 0l3.335 6.002a1 1 0 0 0 1.702.075l1.551-2.295c.6-.888 1.987-.34 1.817.718l-1.008 6.245a2 2 0 0 1-1.974 1.681H5.703a2 2 0 0 1-1.974-1.681L2.722 8.217C2.552 7.16 3.938 6.611 4.537 7.5l1.551 2.295a1 1 0 0 0 1.703-.075l3.335-6.002z"/></svg></div>
+  <h1 data-i18n="youAre">Vous êtes <span class="grad" data-i18n="ready">prêt !</span></h1>
+  <p data-i18n="enjoy">Merci et bonne navigation. Les touches et l’apparence se changent avec le bouton de l’extension.</p>
+  <button class="btn main" id="done" data-i18n="done">Terminer et fermer ces onglets</button>
+  <details>
+  <summary data-i18n="wantHide">Envie de masquer des barres de Firefox ? (facultatif)</summary>
+  <p data-i18n="cssNeeded">Firefox n’autorise pas les extensions à le faire seules. Il faut installer une fois un petit fichier, <code>userChrome.css</code>.</p>
+<div class="window" id="demo" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="page"></div></div>
+
+<p data-i18n="yourOs">Votre système :</p>
+<div id="os"><button data-os="mac">macOS</button> <button data-os="win">Windows</button> <button data-os="linux">Linux</button></div>
+
+<ol>
+  <li data-i18n="li1">Autorisez les fichiers de style. Ouvrez un nouvel onglet, collez <code>about:config</code>, acceptez l’avertissement, cherchez ce réglage et passez-le sur <code>true</code>.<br>
+    <button data-copy="about:config" data-i18n="copyConfig">Copier about:config</button> <button data-copy="toolkit.legacyUserProfileCustomizations.stylesheets" data-i18n="copyPref">Copier le nom du réglage</button></li>
+  <li data-i18n="li2">Ouvrez votre dossier de profil : allez sur <code>about:support</code>, ligne « Dossier de profil », puis cliquez sur <b id="open"></b>.<br>
+    <button data-copy="about:support" data-i18n="copySupport">Copier about:support</button></li>
+  <li data-i18n="li3">Dans ce dossier, créez un dossier <code>chrome</code> (en minuscules). <span id="folder"></span></li>
+  <li data-i18n="li4">Téléchargez le fichier et déplacez-le dans <code>chrome</code>. Si un <code>userChrome.css</code> existe déjà, collez le contenu à la fin du vôtre au lieu de le remplacer.<br>
+    <a class="btn main" href="userChrome.css" download="userChrome.css" data-i18n="download">Télécharger userChrome.css</a></li>
+  <li data-i18n="li5">Quittez complètement Firefox avec <b id="quit"></b>, puis relancez-le.</li>
+  <li data-i18n="li6">Revenez à cette étape (réglages, « Revoir la présentation ») et activez :<br>
+    <label data-i18n="hideLabel">Masquer : <select id="hideUi"><option value="none" data-i18n="none">Rien</option><option value="tabs" data-i18n="tabs">Onglets</option><option value="url" data-i18n="urlbar">Barre d’adresse</option><option value="all" data-i18n="everything">Tout</option></select></label><span class="muted" data-i18n="restoreHint">Alt + Maj + U (Option + Maj + U sur Mac) réaffiche tout. Le survol du bord gauche s’active dans les réglages.</span></li>
+</ol>
+<p data-i18n="trouble">La barre est toujours là ? Vérifiez que le réglage de l’étape 1 est sur <code>true</code>, que le fichier s’appelle bien <code>userChrome.css</code> (pas <code>.txt</code>) et que Firefox a été quitté. Les boutons de fenêtre ont disparu ? Activez « Barre de titre » dans « Personnaliser la barre d’outils ».</p>
+  </details>
+</section>
+
+<button class="link" id="skip" data-i18n="skip">Passer cette étape</button>
+</main>
+<script src="settings.js"></script>
+<script src="i18n.js"></script>
+<script src="content.js"></script>
+<script src="onboarding.js"></script>
+</body>
+</html>
