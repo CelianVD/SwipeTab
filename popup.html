@@ -5,99 +5,99 @@
 <div id="viewport">
 <div id="track">
 <main id="pageMain" class="page-pane">
-<header><h1>SwitchTab</h1><span class="logo"></span></header>
+<header><h1>SwipeTab</h1><span class="logo"></span></header>
 
 <section class="slim">
-  <label class="row"><span>Geste <span class="mod">Alt</span> + souris</span><input type="checkbox" role="switch" id="gesture"></label>
-  <div class="label" id="hideUiLabel">Masquer dans Firefox</div>
-  <div class="tabs grid2" role="radiogroup" aria-labelledby="hideUiLabel"><label><input type="radio" name="hideUi" value="none"><span>Rien</span></label><label><input type="radio" name="hideUi" value="tabs"><span>Onglets</span></label><label><input type="radio" name="hideUi" value="url"><span>Barre d’adresse</span></label><label><input type="radio" name="hideUi" value="all"><span>Tout</span></label></div>
-  <label class="row" id="bookmarksBox"><span>Masquer aussi la barre personnelle</span><input type="checkbox" role="switch" id="hideBookmarks"></label>
-  <div class="label" id="posLabel">Position des onglets</div>
-  <div class="tabs grid2" role="radiogroup" aria-labelledby="posLabel"><label><input type="radio" name="position" value="top"><span>En haut</span></label><label><input type="radio" name="position" value="left"><span>À gauche</span></label></div>
-  <label class="row" id="hoverBox"><span>Afficher les onglets au survol du bord</span><input type="checkbox" role="switch" id="hoverTabs"></label>
-  <p class="help">Nécessite userChrome.css. Alt + Maj + U réaffiche tout.</p>
+  <label class="row"><span data-i18n="gestureMouse">Geste <span class="mod">Alt</span> + souris</span><input type="checkbox" role="switch" id="gesture"></label>
+  <div class="label" id="hideUiLabel" data-i18n="hideInFirefox">Masquer dans Firefox</div>
+  <div class="tabs grid2" role="radiogroup" aria-labelledby="hideUiLabel"><label><input type="radio" name="hideUi" value="none"><span data-i18n="none">Rien</span></label><label><input type="radio" name="hideUi" value="tabs"><span data-i18n="tabs">Onglets</span></label><label><input type="radio" name="hideUi" value="url"><span data-i18n="urlbar">Barre d’adresse</span></label><label><input type="radio" name="hideUi" value="all"><span data-i18n="everything">Tout</span></label></div>
+  <label class="row" id="bookmarksBox"><span data-i18n="hideBookmarks">Masquer aussi la barre personnelle</span><input type="checkbox" role="switch" id="hideBookmarks"></label>
+  <div class="label" id="posLabel" data-i18n="tabPosition">Position des onglets</div>
+  <div class="tabs grid2" role="radiogroup" aria-labelledby="posLabel"><label><input type="radio" name="position" value="top"><span data-i18n="top">En haut</span></label><label><input type="radio" name="position" value="left"><span data-i18n="left">À gauche</span></label></div>
+  <label class="row" id="hoverBox"><span data-i18n="hover">Afficher les onglets au survol du bord</span><input type="checkbox" role="switch" id="hoverTabs"></label>
+  <p class="help" data-i18n="needsCss">Nécessite userChrome.css. Alt + Maj + U réaffiche tout.</p>
 </section>
 
 <section>
-  <h2>Fond de la vue <span class="keys">Alt + Q</span></h2>
-  <div id="preview"><div id="scene"></div><div id="veil"></div><div id="sample" aria-hidden="true"><div class="faketab"><div class="page" style="--c:#e8704a"><i></i><i></i><i></i></div><span>Accueil</span></div><div class="faketab selected"><div class="page" style="--c:#3b82f6"><i></i><i></i><i></i></div><span>Messages</span></div><div class="faketab"><div class="page" style="--c:#22a06b"><i></i><i></i><i></i></div><span>Vidéos</span></div></div></div>
-  <div class="tabs" role="radiogroup" aria-label="Type de fond"><label><input type="radio" name="mode" value="blur"><span>Onglet flouté</span></label><label><input type="radio" name="mode" value="color"><span>Couleur</span></label></div>
+  <h2 data-i18n="viewBg">Fond de la vue <span class="keys">Alt + Q</span></h2>
+  <div id="preview"><div id="scene"></div><div id="veil"></div><div id="sample" aria-hidden="true"><div class="faketab"><div class="page" style="--c:#e8704a"><i></i><i></i><i></i></div><span data-i18n="sampleHome">Accueil</span></div><div class="faketab selected"><div class="page" style="--c:#3b82f6"><i></i><i></i><i></i></div><span data-i18n="sampleMail">Messages</span></div><div class="faketab"><div class="page" style="--c:#22a06b"><i></i><i></i><i></i></div><span data-i18n="sampleVideo">Vidéos</span></div></div></div>
+  <div class="tabs" role="radiogroup" aria-label="Type de fond" data-i18n-aria="bgType"><label><input type="radio" name="mode" value="blur"><span data-i18n="blurTab">Onglet flouté</span></label><label><input type="radio" name="mode" value="color"><span data-i18n="color">Couleur</span></label></div>
   <div id="blurBox">
-    <label class="slider"><span>Flou</span><output id="blurOut"></output><input type="range" id="blur" min="0" max="50"></label>
-    <label class="slider"><span>Assombrissement</span><output id="dimOut"></output><input type="range" id="dim" min="0" max="85"></label>
+    <label class="slider"><span data-i18n="blur">Flou</span><output id="blurOut"></output><input type="range" id="blur" min="0" max="50"></label>
+    <label class="slider"><span data-i18n="dim">Assombrissement</span><output id="dimOut"></output><input type="range" id="dim" min="0" max="85"></label>
   </div>
   <div id="colorBox">
     <div class="swatches" id="swatches"></div>
     <details class="picker">
-      <summary>Couleur personnalisée</summary>
-      <label class="hexrow"><span>Code couleur</span><input id="hex" maxlength="7" spellcheck="false"></label>
-      <label class="slider"><span>Teinte</span><input type="range" class="hsl" id="h" min="0" max="360"></label>
-      <label class="slider"><span>Saturation</span><input type="range" class="hsl" id="s" min="0" max="100"></label>
-      <label class="slider"><span>Luminosité</span><input type="range" class="hsl" id="l" min="0" max="100"></label>
+      <summary data-i18n="customColor">Couleur personnalisée</summary>
+      <label class="hexrow"><span data-i18n="colorCode">Code couleur</span><input id="hex" maxlength="7" spellcheck="false"></label>
+      <label class="slider"><span data-i18n="hue">Teinte</span><input type="range" class="hsl" id="h" min="0" max="360"></label>
+      <label class="slider"><span data-i18n="saturation">Saturation</span><input type="range" class="hsl" id="s" min="0" max="100"></label>
+      <label class="slider"><span data-i18n="lightness">Luminosité</span><input type="range" class="hsl" id="l" min="0" max="100"></label>
     </details>
   </div>
 </section>
 
 <button type="button" id="settingsLink" class="nav">
   <span class="icon" aria-hidden="true">⚙︎</span>
-  <span class="text"><b>Réglages</b><small>Miniatures, animations, geste souris</small></span>
+  <span class="text"><b data-i18n="settings">Réglages</b><small data-i18n="settingsSub">Miniatures, animations, geste souris</small></span>
   <span class="chevron" aria-hidden="true">›</span>
 </button>
 </main>
 
 <main id="pageAdv" class="page-pane" inert>
 <header class="sub">
-  <button type="button" id="back" class="back"><span aria-hidden="true">‹</span> Retour</button>
-  <h1>Réglages</h1>
+  <button type="button" id="back" class="back" data-i18n="back"><span aria-hidden="true">‹</span> Retour</button>
+  <h1 data-i18n="settings">Réglages</h1>
 </header>
 
 <section>
-  <h2>Miniatures</h2>
-  <label class="slider"><span>Taille</span><output id="sizeOut"></output><input type="range" id="size" min="160" max="520" step="10"></label>
-  <label class="slider"><span>Espacement</span><output id="gapOut"></output><input type="range" id="gap" min="8" max="60" step="2"></label>
-  <label class="slider"><span>Arrondi des coins</span><output id="radiusOut"></output><input type="range" id="radius" min="0" max="32"></label>
-  <label class="row"><span>Afficher les titres</span><input type="checkbox" role="switch" id="titles"></label>
-  <div class="label">Couleur de sélection</div>
+  <h2 data-i18n="thumbnails">Miniatures</h2>
+  <label class="slider"><span data-i18n="size">Taille</span><output id="sizeOut"></output><input type="range" id="size" min="160" max="520" step="10"></label>
+  <label class="slider"><span data-i18n="spacing">Espacement</span><output id="gapOut"></output><input type="range" id="gap" min="8" max="60" step="2"></label>
+  <label class="slider"><span data-i18n="corners">Arrondi des coins</span><output id="radiusOut"></output><input type="range" id="radius" min="0" max="32"></label>
+  <label class="row"><span data-i18n="showTitles">Afficher les titres</span><input type="checkbox" role="switch" id="titles"></label>
+  <div class="label" data-i18n="accent">Couleur de sélection</div>
   <div class="swatches" id="accents"></div>
 </section>
 
 <section>
-  <h2>Comportement</h2>
-  <div class="row"><span>Raccourci de la vue</span><button type="button" id="shortcut" class="key"></button></div>
+  <h2 data-i18n="behavior">Comportement</h2>
+  <div class="row"><span data-i18n="viewShortcut">Raccourci de la vue</span><button type="button" id="shortcut" class="key"></button></div>
   <p class="help" id="shortcutHelp">Cliquez, puis tapez la combinaison avec Ctrl, Alt ou Méta.</p>
-  <div class="label">Animations</div>
-  <div class="tabs" role="radiogroup" aria-label="Animations"><label><input type="radio" name="speed" value="1"><span>Normales</span></label><label><input type="radio" name="speed" value="0.5"><span>Rapides</span></label><label><input type="radio" name="speed" value="0"><span>Aucune</span></label></div>
-  <div class="label">Ordre des onglets</div>
-  <div class="tabs" role="radiogroup" aria-label="Ordre des onglets"><label><input type="radio" name="order" value="bar"><span>Barre d’onglets</span></label><label><input type="radio" name="order" value="recent"><span>Derniers utilisés</span></label></div>
+  <div class="label" data-i18n="animations">Animations</div>
+  <div class="tabs" role="radiogroup" aria-label="Animations" data-i18n-aria="animations"><label><input type="radio" name="speed" value="1"><span data-i18n="normal">Normales</span></label><label><input type="radio" name="speed" value="0.5"><span data-i18n="fast">Rapides</span></label><label><input type="radio" name="speed" value="0"><span data-i18n="off">Aucune</span></label></div>
+  <div class="label" data-i18n="tabOrder">Ordre des onglets</div>
+  <div class="tabs" role="radiogroup" aria-label="Ordre des onglets" data-i18n-aria="tabOrder"><label><input type="radio" name="order" value="bar"><span data-i18n="barOrder">Barre d’onglets</span></label><label><input type="radio" name="order" value="recent"><span data-i18n="recentOrder">Derniers utilisés</span></label></div>
 </section>
 
 <section>
-  <h2>Geste souris</h2>
-  <div class="label" id="moveKeyLabel">Touche du mouvement</div>
+  <h2 data-i18n="mouseGesture">Geste souris</h2>
+  <div class="label" id="moveKeyLabel" data-i18n="moveKey">Touche du mouvement</div>
   <div class="tabs grid2" role="radiogroup" aria-labelledby="moveKeyLabel"><label><input type="radio" name="moveKey" value="alt"><span></span></label><label><input type="radio" name="moveKey" value="ctrl"><span></span></label><label><input type="radio" name="moveKey" value="shift"><span></span></label><label><input type="radio" name="moveKey" value="meta"><span></span></label></div>
-  <label class="row"><span><span class="mod">Alt</span> + molette ou deux doigts</span><input type="checkbox" role="switch" id="wheel"></label>
+  <label class="row"><span data-i18n="wheelSwipe"><span class="mod">Alt</span> + molette ou deux doigts</span><input type="checkbox" role="switch" id="wheel"></label>
   <div id="wheelBox">
-    <div class="label" id="wheelAnimLabel">Sens de l’animation à la molette</div>
-    <div class="tabs grid2" role="radiogroup" aria-labelledby="wheelAnimLabel"><label class="wide"><input type="radio" name="wheelAnim" value="auto"><span>Automatique (selon les onglets)</span></label><label><input type="radio" name="wheelAnim" value="rtl"><span>← Droite à gauche</span></label><label><input type="radio" name="wheelAnim" value="ltr"><span>→ Gauche à droite</span></label><label><input type="radio" name="wheelAnim" value="btt"><span>↑ Bas en haut</span></label><label><input type="radio" name="wheelAnim" value="ttb"><span>↓ Haut en bas</span></label></div>
-    <label class="slider"><span>Pavé tactile : défilement par onglet</span><output id="padStepOut"></output><input type="range" id="padStep" min="20" max="160" step="10"></label>
-    <p class="help" id="wheelOff">Animations sur « Aucune » : le changement est immédiat.</p>
+    <div class="label" id="wheelAnimLabel" data-i18n="wheelAnimDir">Sens de l’animation à la molette</div>
+    <div class="tabs grid2" role="radiogroup" aria-labelledby="wheelAnimLabel"><label class="wide"><input type="radio" name="wheelAnim" value="auto"><span data-i18n="auto">Automatique (selon les onglets)</span></label><label><input type="radio" name="wheelAnim" value="rtl"><span data-i18n="rtl">← Droite à gauche</span></label><label><input type="radio" name="wheelAnim" value="ltr"><span data-i18n="ltr">→ Gauche à droite</span></label><label><input type="radio" name="wheelAnim" value="btt"><span data-i18n="btt">↑ Bas en haut</span></label><label><input type="radio" name="wheelAnim" value="ttb"><span data-i18n="ttb">↓ Haut en bas</span></label></div>
+    <label class="slider"><span data-i18n="padStep">Pavé tactile : défilement par onglet</span><output id="padStepOut"></output><input type="range" id="padStep" min="20" max="160" step="10"></label>
+    <p class="help" id="wheelOff" data-i18n="wheelOff">Animations sur « Aucune » : le changement est immédiat.</p>
   </div>
-  <label class="slider"><span>Distance par onglet suivant</span><output id="stepOut"></output><input type="range" id="step" min="60" max="300" step="10"></label>
-  <label class="row"><span>Inverser le sens</span><input type="checkbox" role="switch" id="invert"></label>
+  <label class="slider"><span data-i18n="stepDistance">Distance par onglet suivant</span><output id="stepOut"></output><input type="range" id="step" min="60" max="300" step="10"></label>
+  <label class="row"><span data-i18n="invert">Inverser le sens</span><input type="checkbox" role="switch" id="invert"></label>
 </section>
 
-<p style="text-align:center;margin-top:8px"><a href="onboarding.html" target="_blank" style="color:var(--accent)">Revoir la présentation</a></p>
+<p style="text-align:center;margin-top:8px"><a href="onboarding.html" target="_blank" style="color:var(--accent)" data-i18n="replay">Revoir la présentation</a></p>
 <p class="help" id="version" style="text-align:center"></p>
 <footer>
-  <button type="button" id="reset">Réinitialiser</button>
+  <button type="button" id="reset" data-i18n="reset">Réinitialiser</button>
   <span id="confirm" hidden>
-    <span>Tout réinitialiser ?</span>
-    <button type="button" id="no">Annuler</button>
-    <button type="button" id="yes" class="danger">Confirmer</button>
+    <span data-i18n="resetAsk">Tout réinitialiser ?</span>
+    <button type="button" id="no" data-i18n="cancel">Annuler</button>
+    <button type="button" id="yes" class="danger" data-i18n="confirm">Confirmer</button>
   </span>
 </footer>
 </main>
 </div>
 </div>
-<script src="settings.js"></script>
+<script src="settings.js"></script><script src="i18n.js"></script>
 <script src="popup.js"></script>

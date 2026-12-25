@@ -1,10 +1,12 @@
+// Texte dans la langue de Firefox ; {0} est remplacé par le premier argument.
+const t = (key, ...args) => browser.i18n.getMessage(key).replace(/\{(\d)\}/g, (m, i) => args[i] ?? m);
 const IS_MAC = /Mac/.test(navigator.platform);
 // Touches possibles pour le mouvement (geste souris et molette).
 const MODS = {
   alt: { prop: "altKey", key: "Alt", label: IS_MAC ? "⌥ Option" : "Alt" },
   ctrl: { prop: "ctrlKey", key: "Control", label: IS_MAC ? "⌃ Control" : "Ctrl" },
-  meta: { prop: "metaKey", key: "Meta", label: IS_MAC ? "⌘ Commande" : "Méta" },
-  shift: { prop: "shiftKey", key: "Shift", label: IS_MAC ? "⇧ Maj" : "Maj" },
+  meta: { prop: "metaKey", key: "Meta", label: IS_MAC ? `⌘ ${t("keyCommand")}` : t("keyMeta") },
+  shift: { prop: "shiftKey", key: "Shift", label: IS_MAC ? `⇧ ${t("keyShift")}` : t("keyShift") },
 };
 
 // Réglages (partagés entre la popup, la vue Alt+Q et le geste souris).
@@ -25,8 +27,8 @@ const isShortcut = (e, s) => keyName(e) === s.key &&
 // La touche qu'on garde enfoncée : la relâcher valide la vue.
 const holdKey = (s) => (s.alt ? "Alt" : s.ctrl ? "Control" : "Meta");
 const shortcutLabel = (s) => [s.ctrl && (IS_MAC ? "⌃" : "Ctrl"), s.alt && (IS_MAC ? "⌥" : "Alt"),
-  s.shift && (IS_MAC ? "⇧" : "Maj"), s.meta && (IS_MAC ? "⌘" : "Méta"),
-  s.key === " " ? "Espace" : s.key.length === 1 ? s.key.toUpperCase() : s.key[0].toUpperCase() + s.key.slice(1)]
+  s.shift && (IS_MAC ? "⇧" : t("keyShift")), s.meta && (IS_MAC ? "⌘" : t("keyMeta")),
+  s.key === " " ? t("keySpace") : s.key.length === 1 ? s.key.toUpperCase() : s.key[0].toUpperCase() + s.key.slice(1)]
   .filter(Boolean).join(IS_MAC ? " " : " + ");
 
 // Texte sombre sur fond clair, blanc sinon.

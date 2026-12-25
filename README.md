@@ -1,4 +1,4 @@
-# <img src="icons/Butterfly.svg" width="32" height="32" alt=""> SwitchTab
+# <img src="icons/Butterfly.svg" width="32" height="32" alt=""> SwipeTab
 
 **Changez d’onglet d’un simple geste.** Extension Firefox : **Alt + souris**, molette ou pavé tactile, avec aperçu des pages.
 
@@ -15,6 +15,11 @@
 
 - **Toutes les miniatures** de la fenêtre, à parcourir comme avec Alt+Tab.
 - **Gestion des onglets** : fermer, rouvrir, épingler.
+- **Groupes de Firefox** : un rectangle avec les mini-onglets, le nom et la couleur du groupe. Cliquez pour l’ouvrir.
+- **Glisser-déposer** (en gardant `Alt` enfoncée pour commencer) :
+  - sur les bords d’une miniature, pour réorganiser ;
+  - au milieu d’un onglet, pour créer un groupe ;
+  - sur un groupe, pour le rejoindre ; hors du groupe ouvert, pour le quitter.
 - **Ordre au choix** : celui de la barre, ou les derniers utilisés.
 
 ### <img src="icons/Palette.svg" width="20" height="20" alt=""> Personnalisation
@@ -23,6 +28,7 @@
 - **Miniatures** : taille, espacement, arrondi, titres, couleur de sélection.
 - **Animations** : normales, rapides ou aucune. Le sens à la molette est réglable.
 - **Commandes** : raccourci de la vue, touche du geste, sens, sensibilité.
+- **Langues** : français et anglais, selon la langue de Firefox.
 
 ### <img src="icons/EyeOff.svg" width="20" height="20" alt=""> Mode épuré
 
@@ -32,6 +38,8 @@
 - **Secours** : `Alt + Maj + U` réaffiche tout.
 
 ## <img src="icons/Download.svg" width="24" height="24" alt=""> Installation
+
+Nécessite **Firefox 140** ou plus récent.
 
 1. Téléchargez ou clonez ce dépôt.
 2. Dans Firefox, ouvrez `about:debugging#/runtime/this-firefox`.
@@ -58,7 +66,7 @@ Une extension ne peut pas masquer les barres de Firefox seule : il faut installe
 | <img src="icons/ArrowRight.svg" width="18" height="18" alt=""> | Onglet suivant | `Alt + Q` ou `→` |
 | <img src="icons/ArrowLeft.svg" width="18" height="18" alt=""> | Onglet précédent | `←` |
 | <img src="icons/ArrowUp.svg" width="18" height="18" alt=""> | Changer de ligne | `↑` `↓` |
-| <img src="icons/CheckCircle.svg" width="18" height="18" alt=""> | Ouvrir la sélection | Relâcher `Alt`, ou cliquer |
+| <img src="icons/CheckCircle.svg" width="18" height="18" alt=""> | Ouvrir la sélection | Relâcher `Alt`, cliquer ou `Entrée` |
 | <img src="icons/MapPin.svg" width="18" height="18" alt=""> | Épingler / détacher | `P` |
 | <img src="icons/CrossCircle.svg" width="18" height="18" alt=""> | Fermer (hors onglets épinglés) | `Suppr`, `Retour arrière` ou ✕ |
 | <img src="icons/ArrowLeftBox.svg" width="18" height="18" alt=""> | Rouvrir un onglet fermé depuis la vue | `Ctrl + Z` |
@@ -70,6 +78,10 @@ Une extension ne peut pas masquer les barres de Firefox seule : il faut installe
 
 - Le geste ne fonctionne pas sur les pages protégées par Firefox (`about:`, addons.mozilla.org, etc.).
 - Certaines pages n’ont pas de miniature : leur icône et leur titre la remplacent.
+
+## <img src="icons/Info.svg" width="24" height="24" alt=""> Confidentialité
+
+SwipeTab ne collecte et n’envoie aucune donnée. Les miniatures restent en mémoire et les réglages sur votre ordinateur.
 
 ## <img src="icons/Paper.svg" width="24" height="24" alt=""> Licence
 

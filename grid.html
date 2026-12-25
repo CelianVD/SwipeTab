@@ -2,12 +2,17 @@
 <meta charset="utf-8">
 <style>
   html { opacity: 0; } /* affiché quand le fond est prêt */
-  body { margin: 0; height: 100vh; box-sizing: border-box; overflow: auto; padding: 5vh 5vw; background: #171a21; color: #fff;
-    font: 14px system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: var(--gap, 28px); justify-content: center; align-content: safe center; }
+  body { margin: 0; height: 100vh; overflow: hidden; background: #171a21; color: #fff; font: 14px system-ui, sans-serif; -moz-user-select: none; user-select: none; }
+  #board, #panel .list { display: flex; flex-wrap: wrap; gap: var(--gap, 28px); justify-content: center; align-content: safe center; box-sizing: border-box; overflow: auto; }
+  #board { height: 100vh; padding: 5vh 5vw; }
+  #panel { position: fixed; inset: 0; display: grid; place-items: center; background: #0008; }
+  #box { display: flex; flex-direction: column; gap: 14px; width: 88vw; max-height: 86vh; padding: 20px; box-sizing: border-box; border: 3px solid var(--group); border-radius: 22px; background: #23262fee; color: #fff; }
+  #box .head { text-align: center; }
+  #box .list { min-height: 0; padding: 12px; }
   button { all: unset; cursor: pointer; position: relative; width: min(var(--size, 320px), 90vw);
     animation: pop calc(.35s * var(--speed, 1)) cubic-bezier(.22,1,.36,1) backwards; transition: transform calc(.2s * var(--speed, 1)); }
   .view { border-radius: var(--radius, 14px); overflow: hidden; background: #2b303b; outline: 3px solid transparent; transition: outline-color .15s; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .view img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .name { margin-top: 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .no-titles .name { display: none; }
   button:hover, button:focus { transform: scale(1.05); }
@@ -22,7 +27,22 @@
   .pin { display: none; position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: #000b; }
   .pinned .pin { display: grid; }
   .pinned .close { display: none; }
+  .group .view { display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 6px; padding: 6px; box-sizing: border-box; border: 3px solid var(--group); background: #23262fee; }
+  .mini { min-width: 0; min-height: 0; overflow: hidden; border-radius: calc(var(--radius, 14px) / 2); background: #2b303b; }
+  .mini > div { font-size: 10px; gap: 4px !important; }
+  .mini > div img { width: 20px !important; height: 20px !important; }
+  .more { display: grid; place-items: center; color: #fff; font-size: 20px; font-weight: 600; }
+  .badge { display: inline-block; max-width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; padding: 3px 12px; border-radius: 6px; color: #fff; font-weight: 600; text-shadow: none; }
+  .count { display: inline-block; margin-left: 8px; vertical-align: middle; opacity: .75; }
+  .no-titles .group .name { display: block; }
+  button.dragging { opacity: .3; }
+  button.ghost { position: fixed; z-index: 5; margin: 0; opacity: .85; pointer-events: none; animation: none; transition: none; }
+  button.drop-into { transform: scale(1.1); }
+  button.drop-into .view { outline: 5px dashed var(--accent, #6ea8ff); }
+  .drop-before::after, .drop-after::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; border-radius: 5px; background: var(--accent, #6ea8ff); }
+  .drop-before::after { left: calc(var(--gap, 28px) / -2); }
+  .drop-after::after { right: calc(var(--gap, 28px) / -2); }
   @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.85); } }
   @media (prefers-reduced-motion: reduce) { button { animation: none; transition: none; } }
 </style>
-<body><script src="settings.js"></script><script src="placeholder.js"></script><script src="grid.js"></script></body>
+<body><div id="board"></div><script src="settings.js"></script><script src="placeholder.js"></script><script src="grid.js"></script></body>

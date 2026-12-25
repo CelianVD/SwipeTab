@@ -1,9 +1,9 @@
 (() => {
 const $ = (id) => document.getElementById(id);
 const OS = {
-  mac: { open: "Ouvrir", folder: "Clic droit > Nouveau dossier.", quit: "⌘ Q" },
-  win: { open: "Ouvrir le dossier", folder: "Clic droit > Nouveau > Dossier.", quit: "le menu ☰ > Quitter" },
-  linux: { open: "Ouvrir le dossier", folder: "Clic droit > Nouveau dossier.", quit: "Ctrl + Q" },
+  mac: { open: t("open"), folder: t("folderMac"), quit: "⌘ Q" },
+  win: { open: t("openFolder"), folder: t("folderWin"), quit: t("menuQuit") },
+  linux: { open: t("openFolder"), folder: t("folderMac"), quit: "Ctrl + Q" },
 };
 
 function showOs(os) {
@@ -16,15 +16,15 @@ browser.runtime.getPlatformInfo().then((p) => showOs(p.os));
 
 for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => {
   const label = b.textContent;
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copié"; }
-  catch { b.textContent = "Copie impossible : sélectionnez le texte"; }
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = t("copied"); }
+  catch { b.textContent = t("copyFailed"); }
   setTimeout(() => { b.textContent = label; }, 1500);
 };
 
 function render(s) {
   for (const k of document.querySelectorAll(".mod")) k.textContent = MODS[s.moveKey].label;
   // Par défaut, souris à gauche = onglet de droite.
-  for (const d of document.querySelectorAll(".dir")) d.textContent = s.invert ? "droite" : "gauche";
+  for (const d of document.querySelectorAll(".dir")) d.textContent = t(s.invert ? "right" : "leftWord");
   $("key").textContent = s.shortcut.key.toUpperCase();
   // La vue a son propre raccourci, qui peut différer de la touche du mouvement.
   const q = document.querySelector('[data-step="3"] .mod');
@@ -59,7 +59,7 @@ function enter() {
 }
 addEventListener("visibilitychange", enter);
 enter();
-document.title = `Étape ${step} · SwitchTab`;
+document.title = t("step", step);
 $("skip").hidden = step === 4;
 
 let next; // promesse de l'onglet suivant

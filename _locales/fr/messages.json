@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "fr"
+  },
+  "description": {
+    "message": "Une touche + la souris ou le pavé tactile pour changer d’onglet (Alt / Option par défaut)."
+  },
+  "restoreCommand": {
+    "message": "Réafficher toutes les barres de Firefox"
+  },
+  "group": {
+    "message": "Groupe"
+  },
+  "newTab": {
+    "message": "Nouvel onglet"
+  },
+  "closeTab": {
+    "message": "Fermer l’onglet ({0})"
+  },
+  "delKey": {
+    "message": "Suppr"
+  },
+  "pinned": {
+    "message": "Onglet épinglé (P pour détacher)"
+  },
+  "keyShift": {
+    "message": "Maj"
+  },
+  "keyMeta": {
+    "message": "Méta"
+  },
+  "keyCommand": {
+    "message": "Commande"
+  },
+  "keySpace": {
+    "message": "Espace"
+  },
+  "hideInFirefox": {
+    "message": "Masquer dans Firefox"
+  },
+  "none": {
+    "message": "Rien"
+  },
+  "tabs": {
+    "message": "Onglets"
+  },
+  "urlbar": {
+    "message": "Barre d’adresse"
+  },
+  "everything": {
+    "message": "Tout"
+  },
+  "hideBookmarks": {
+    "message": "Masquer aussi la barre personnelle"
+  },
+  "tabPosition": {
+    "message": "Position des onglets"
+  },
+  "top": {
+    "message": "En haut"
+  },
+  "left": {
+    "message": "À gauche"
+  },
+  "hover": {
+    "message": "Afficher les onglets au survol du bord"
+  },
+  "needsCss": {
+    "message": "Nécessite userChrome.css. Alt + Maj + U réaffiche tout."
+  },
+  "blurTab": {
+    "message": "Onglet flouté"
+  },
+  "color": {
+    "message": "Couleur"
+  },
+  "blur": {
+    "message": "Flou"
+  },
+  "dim": {
+    "message": "Assombrissement"
+  },
+  "customColor": {
+    "message": "Couleur personnalisée"
+  },
+  "colorCode": {
+    "message": "Code couleur"
+  },
+  "hue": {
+    "message": "Teinte"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Luminosité"
+  },
+  "sampleHome": {
+    "message": "Accueil"
+  },
+  "sampleMail": {
+    "message": "Messages"
+  },
+  "sampleVideo": {
+    "message": "Vidéos"
+  },
+  "settingsSub": {
+    "message": "Miniatures, animations, geste souris"
+  },
+  "thumbnails": {
+    "message": "Miniatures"
+  },
+  "size": {
+    "message": "Taille"
+  },
+  "spacing": {
+    "message": "Espacement"
+  },
+  "corners": {
+    "message": "Arrondi des coins"
+  },
+  "showTitles": {
+    "message": "Afficher les titres"
+  },
+  "accent": {
+    "message": "Couleur de sélection"
+  },
+  "behavior": {
+    "message": "Comportement"
+  },
+  "viewShortcut": {
+    "message": "Raccourci de la vue"
+  },
+  "animations": {
+    "message": "Animations"
+  },
+  "normal": {
+    "message": "Normales"
+  },
+  "fast": {
+    "message": "Rapides"
+  },
+  "off": {
+    "message": "Aucune"
+  },
+  "tabOrder": {
+    "message": "Ordre des onglets"
+  },
+  "barOrder": {
+    "message": "Barre d’onglets"
+  },
+  "recentOrder": {
+    "message": "Derniers utilisés"
+  },
+  "mouseGesture": {
+    "message": "Geste souris"
+  },
+  "moveKey": {
+    "message": "Touche du mouvement"
+  },
+  "wheelAnimDir": {
+    "message": "Sens de l’animation à la molette"
+  },
+  "auto": {
+    "message": "Automatique (selon les onglets)"
+  },
+  "rtl": {
+    "message": "← Droite à gauche"
+  },
+  "ltr": {
+    "message": "→ Gauche à droite"
+  },
+  "btt": {
+    "message": "↑ Bas en haut"
+  },
+  "ttb": {
+    "message": "↓ Haut en bas"
+  },
+  "padStep": {
+    "message": "Pavé tactile : défilement par onglet"
+  },
+  "wheelOff": {
+    "message": "Animations sur « Aucune » : le changement est immédiat."
+  },
+  "stepDistance": {
+    "message": "Distance par onglet suivant"
+  },
+  "invert": {
+    "message": "Inverser le sens"
+  },
+  "settings": {
+    "message": "Réglages"
+  },
+  "gestureMouse": {
+    "message": "Geste {0} + souris"
+  },
+  "wheelSwipe": {
+    "message": "{0} + molette ou deux doigts"
+  },
+  "viewBg": {
+    "message": "Fond de la vue {0}"
+  },
+  "back": {
+    "message": "{0} Retour"
+  },
+  "replay": {
+    "message": "Revoir la présentation"
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  },
+  "resetAsk": {
+    "message": "Tout réinitialiser ?"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "confirm": {
+    "message": "Confirmer"
+  },
+  "bgType": {
+    "message": "Type de fond"
+  },
+  "typeKeys": {
+    "message": "Tapez… (Échap annule)"
+  },
+  "shortcutHelp": {
+    "message": "Cliquez, puis tapez la combinaison avec {0}."
+  },
+  "comboMac": {
+    "message": "⌃, ⌥ ou ⌘"
+  },
+  "combo": {
+    "message": "Ctrl, Alt ou Méta"
+  },
+  "comboBad": {
+    "message": "Combinaison impossible : ajoutez {0} à une lettre ou un chiffre."
+  },
+  "comboReserved": {
+    "message": "Combinaison réservée par macOS ou Firefox."
+  },
+  "version": {
+    "message": "Version {0}"
+  },
+  "obTitle": {
+    "message": "Bienvenue dans SwipeTab"
+  },
+  "thanks": {
+    "message": "Merci d’avoir installé {0} {1}"
+  },
+  "intro": {
+    "message": "Changez d’onglet d’un simple geste. Essayons ensemble, ça prend une minute."
+  },
+  "do1": {
+    "message": "Gardez {0} enfoncée, glissez la souris vers la {1}, puis relâchez."
+  },
+  "touchpad": {
+    "message": "Sur un pavé tactile, déplacez simplement un doigt."
+  },
+  "bravo": {
+    "message": "Bravo, {0} {1}"
+  },
+  "thatsIt": {
+    "message": "c’est ça !"
+  },
+  "wheelToo": {
+    "message": "Même chose avec la molette, ou deux doigts sur le pavé tactile."
+  },
+  "do2": {
+    "message": "Gardez {0} et faites un cran de molette vers le bas, ou balayez à deux doigts."
+  },
+  "otherWay": {
+    "message": "Si rien ne bouge, essayez l’autre sens."
+  },
+  "seeAll": {
+    "message": "Tout voir {0}"
+  },
+  "atAGlance": {
+    "message": "d’un coup d’œil"
+  },
+  "do3": {
+    "message": "Gardez {0} et tapez {1}. Sans lâcher, allez sur l’onglet suivant avec {2}, puis relâchez."
+  },
+  "tips": {
+    "message": "Dans cette vue, {0} épingle un onglet, {1} rouvre celui que vous venez de fermer, et glisser une miniature sur une autre crée un groupe."
+  },
+  "youAre": {
+    "message": "Vous êtes {0}"
+  },
+  "ready": {
+    "message": "prêt !"
+  },
+  "enjoy": {
+    "message": "Merci et bonne navigation. Les touches et l’apparence se changent avec le bouton de l’extension."
+  },
+  "done": {
+    "message": "Terminer et fermer ces onglets"
+  },
+  "wantHide": {
+    "message": "Envie de masquer des barres de Firefox ? (facultatif)"
+  },
+  "cssNeeded": {
+    "message": "Firefox n’autorise pas les extensions à le faire seules. Il faut installer une fois un petit fichier, {0}."
+  },
+  "yourOs": {
+    "message": "Votre système :"
+  },
+  "li1": {
+    "message": "Autorisez les fichiers de style. Ouvrez un nouvel onglet, collez {0}, acceptez l’avertissement, cherchez ce réglage et passez-le sur {1}.{2} {3} {4}"
+  },
+  "li2": {
+    "message": "Ouvrez votre dossier de profil : allez sur {0}, ligne « Dossier de profil », puis cliquez sur {1}.{2} {3}"
+  },
+  "li3": {
+    "message": "Dans ce dossier, créez un dossier {0} (en minuscules). {1}"
+  },
+  "li4": {
+    "message": "Téléchargez le fichier et déplacez-le dans {0}. Si un {1} existe déjà, collez le contenu à la fin du vôtre au lieu de le remplacer.{2} {3}"
+  },
+  "li5": {
+    "message": "Quittez complètement Firefox avec {0}, puis relancez-le."
+  },
+  "li6": {
+    "message": "Revenez à cette étape (réglages, « Revoir la présentation ») et activez :{0} {1}{2}"
+  },
+  "download": {
+    "message": "Télécharger userChrome.css"
+  },
+  "hideLabel": {
+    "message": "Masquer : {0}"
+  },
+  "restoreHint": {
+    "message": "Alt + Maj + U (Option + Maj + U sur Mac) réaffiche tout. Le survol du bord gauche s’active dans les réglages."
+  },
+  "trouble": {
+    "message": "La barre est toujours là ? Vérifiez que le réglage de l’étape 1 est sur {0}, que le fichier s’appelle bien {1} (pas {2}) et que Firefox a été quitté. Les boutons de fenêtre ont disparu ? Activez « Barre de titre » dans « Personnaliser la barre d’outils »."
+  },
+  "skip": {
+    "message": "Passer cette étape"
+  },
+  "copyConfig": {
+    "message": "Copier about:config"
+  },
+  "copyPref": {
+    "message": "Copier le nom du réglage"
+  },
+  "copySupport": {
+    "message": "Copier about:support"
+  },
+  "open": {
+    "message": "Ouvrir"
+  },
+  "openFolder": {
+    "message": "Ouvrir le dossier"
+  },
+  "folderMac": {
+    "message": "Clic droit > Nouveau dossier."
+  },
+  "folderWin": {
+    "message": "Clic droit > Nouveau > Dossier."
+  },
+  "menuQuit": {
+    "message": "le menu ☰ > Quitter"
+  },
+  "right": {
+    "message": "droite"
+  },
+  "leftWord": {
+    "message": "gauche"
+  },
+  "step": {
+    "message": "Étape {0} · SwipeTab"
+  },
+  "copied": {
+    "message": "Copié"
+  },
+  "copyFailed": {
+    "message": "Copie impossible : sélectionnez le texte"
+  }
+}

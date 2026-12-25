@@ -1,18 +1,20 @@
 {
   "manifest_version": 2,
-  "name": "SwitchTab",
-  "version": "1.12",
-  "description": "Une touche + la souris ou le pavé tactile pour changer d'onglet (Alt / Option par défaut).",
+  "name": "SwipeTab",
+  "version": "1.13",
+  "description": "__MSG_description__",
   "permissions": [
     "<all_urls>",
     "tabs",
     "storage",
     "browserSettings",
-    "sessions"
+    "sessions",
+    "tabGroups"
   ],
   "browser_action": {
-    "default_title": "SwitchTab",
-    "default_popup": "popup.html"
+    "default_title": "SwipeTab",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
   },
   "background": {
     "scripts": [
@@ -37,7 +39,13 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "glisse-onglets@local"
+      "id": "swipetab@celian",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "commands": {
@@ -45,7 +53,12 @@
       "suggested_key": {
         "default": "Alt+Shift+U"
       },
-      "description": "Réafficher toutes les barres de Firefox"
+      "description": "__MSG_restoreCommand__"
     }
+  },
+  "default_locale": "en",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
   }
 }

@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "description": {
+    "message": "One key + mouse or touchpad to switch tabs (Alt / Option by default)."
+  },
+  "restoreCommand": {
+    "message": "Show all Firefox toolbars again"
+  },
+  "group": {
+    "message": "Group"
+  },
+  "newTab": {
+    "message": "New tab"
+  },
+  "closeTab": {
+    "message": "Close tab ({0})"
+  },
+  "delKey": {
+    "message": "Delete"
+  },
+  "pinned": {
+    "message": "Pinned tab (P to unpin)"
+  },
+  "keyShift": {
+    "message": "Shift"
+  },
+  "keyMeta": {
+    "message": "Meta"
+  },
+  "keyCommand": {
+    "message": "Command"
+  },
+  "keySpace": {
+    "message": "Space"
+  },
+  "hideInFirefox": {
+    "message": "Hide in Firefox"
+  },
+  "none": {
+    "message": "Nothing"
+  },
+  "tabs": {
+    "message": "Tabs"
+  },
+  "urlbar": {
+    "message": "Address bar"
+  },
+  "everything": {
+    "message": "All"
+  },
+  "hideBookmarks": {
+    "message": "Also hide the bookmarks toolbar"
+  },
+  "tabPosition": {
+    "message": "Tab position"
+  },
+  "top": {
+    "message": "Top"
+  },
+  "left": {
+    "message": "Left"
+  },
+  "hover": {
+    "message": "Show tabs when hovering the edge"
+  },
+  "needsCss": {
+    "message": "Requires userChrome.css. Alt + Shift + U shows everything again."
+  },
+  "blurTab": {
+    "message": "Blurred tab"
+  },
+  "color": {
+    "message": "Color"
+  },
+  "blur": {
+    "message": "Blur"
+  },
+  "dim": {
+    "message": "Dimming"
+  },
+  "customColor": {
+    "message": "Custom color"
+  },
+  "colorCode": {
+    "message": "Color code"
+  },
+  "hue": {
+    "message": "Hue"
+  },
+  "saturation": {
+    "message": "Saturation"
+  },
+  "lightness": {
+    "message": "Lightness"
+  },
+  "sampleHome": {
+    "message": "Home"
+  },
+  "sampleMail": {
+    "message": "Messages"
+  },
+  "sampleVideo": {
+    "message": "Videos"
+  },
+  "settingsSub": {
+    "message": "Thumbnails, animations, mouse gesture"
+  },
+  "thumbnails": {
+    "message": "Thumbnails"
+  },
+  "size": {
+    "message": "Size"
+  },
+  "spacing": {
+    "message": "Spacing"
+  },
+  "corners": {
+    "message": "Corner radius"
+  },
+  "showTitles": {
+    "message": "Show titles"
+  },
+  "accent": {
+    "message": "Selection color"
+  },
+  "behavior": {
+    "message": "Behavior"
+  },
+  "viewShortcut": {
+    "message": "Overview shortcut"
+  },
+  "animations": {
+    "message": "Animations"
+  },
+  "normal": {
+    "message": "Normal"
+  },
+  "fast": {
+    "message": "Fast"
+  },
+  "off": {
+    "message": "None"
+  },
+  "tabOrder": {
+    "message": "Tab order"
+  },
+  "barOrder": {
+    "message": "Tab bar"
+  },
+  "recentOrder": {
+    "message": "Recently used"
+  },
+  "mouseGesture": {
+    "message": "Mouse gesture"
+  },
+  "moveKey": {
+    "message": "Gesture key"
+  },
+  "wheelAnimDir": {
+    "message": "Wheel animation direction"
+  },
+  "auto": {
+    "message": "Automatic (follows the tabs)"
+  },
+  "rtl": {
+    "message": "← Right to left"
+  },
+  "ltr": {
+    "message": "→ Left to right"
+  },
+  "btt": {
+    "message": "↑ Bottom to top"
+  },
+  "ttb": {
+    "message": "↓ Top to bottom"
+  },
+  "padStep": {
+    "message": "Touchpad: scroll distance per tab"
+  },
+  "wheelOff": {
+    "message": "Animations set to “None”: switching is instant."
+  },
+  "stepDistance": {
+    "message": "Distance per additional tab"
+  },
+  "invert": {
+    "message": "Reverse direction"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "gestureMouse": {
+    "message": "{0} + mouse gesture"
+  },
+  "wheelSwipe": {
+    "message": "{0} + wheel or two fingers"
+  },
+  "viewBg": {
+    "message": "Overview background {0}"
+  },
+  "back": {
+    "message": "{0} Back"
+  },
+  "replay": {
+    "message": "Replay the introduction"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetAsk": {
+    "message": "Reset everything?"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "bgType": {
+    "message": "Background type"
+  },
+  "typeKeys": {
+    "message": "Type keys… (Esc cancels)"
+  },
+  "shortcutHelp": {
+    "message": "Click, then press a combination with {0}."
+  },
+  "comboMac": {
+    "message": "⌃, ⌥ or ⌘"
+  },
+  "combo": {
+    "message": "Ctrl, Alt or Meta"
+  },
+  "comboBad": {
+    "message": "Invalid combination: add {0} to a letter or digit."
+  },
+  "comboReserved": {
+    "message": "Combination reserved by macOS or Firefox."
+  },
+  "version": {
+    "message": "Version {0}"
+  },
+  "obTitle": {
+    "message": "Welcome to SwipeTab"
+  },
+  "thanks": {
+    "message": "Thanks for installing {0} {1}"
+  },
+  "intro": {
+    "message": "Switch tabs with a simple gesture. Let’s try it together, it takes a minute."
+  },
+  "do1": {
+    "message": "Hold {0}, slide the mouse to the {1}, then release."
+  },
+  "touchpad": {
+    "message": "On a touchpad, just move one finger."
+  },
+  "bravo": {
+    "message": "Well done, {0} {1}"
+  },
+  "thatsIt": {
+    "message": "that’s it!"
+  },
+  "wheelToo": {
+    "message": "Same thing with the wheel, or two fingers on the touchpad."
+  },
+  "do2": {
+    "message": "Hold {0} and scroll one notch down, or swipe with two fingers."
+  },
+  "otherWay": {
+    "message": "If nothing moves, try the other direction."
+  },
+  "seeAll": {
+    "message": "See everything {0}"
+  },
+  "atAGlance": {
+    "message": "at a glance"
+  },
+  "do3": {
+    "message": "Hold {0} and press {1}. Still holding, move to the next tab with {2}, then release."
+  },
+  "tips": {
+    "message": "In this view, {0} pins a tab, {1} reopens the one you just closed, and dragging a thumbnail onto another creates a group."
+  },
+  "youAre": {
+    "message": "You’re {0}"
+  },
+  "ready": {
+    "message": "ready!"
+  },
+  "enjoy": {
+    "message": "Thanks and happy browsing. Keys and appearance can be changed from the extension button."
+  },
+  "done": {
+    "message": "Finish and close these tabs"
+  },
+  "wantHide": {
+    "message": "Want to hide Firefox toolbars? (optional)"
+  },
+  "cssNeeded": {
+    "message": "Firefox doesn’t let extensions do this on their own. You need to install a small file once, {0}."
+  },
+  "yourOs": {
+    "message": "Your system:"
+  },
+  "li1": {
+    "message": "Allow style files. Open a new tab, paste {0}, accept the warning, search for this setting and set it to {1}.{2} {3} {4}"
+  },
+  "li2": {
+    "message": "Open your profile folder: go to {0}, row “Profile Folder”, then click {1}.{2} {3}"
+  },
+  "li3": {
+    "message": "In that folder, create a folder named {0} (lowercase). {1}"
+  },
+  "li4": {
+    "message": "Download the file and move it into {0}. If a {1} already exists, paste the content at the end of yours instead of replacing it.{2} {3}"
+  },
+  "li5": {
+    "message": "Quit Firefox completely with {0}, then start it again."
+  },
+  "li6": {
+    "message": "Come back to this step (settings, “Replay the introduction”) and enable:{0} {1}{2}"
+  },
+  "download": {
+    "message": "Download userChrome.css"
+  },
+  "hideLabel": {
+    "message": "Hide: {0}"
+  },
+  "restoreHint": {
+    "message": "Alt + Shift + U (Option + Shift + U on Mac) shows everything again. Left-edge hover is enabled in the settings."
+  },
+  "trouble": {
+    "message": "Toolbar still there? Check that the setting from step 1 is {0}, that the file is really named {1} (not {2}) and that Firefox was quit. Window buttons gone? Enable “Title Bar” in “Customize Toolbar”."
+  },
+  "skip": {
+    "message": "Skip this step"
+  },
+  "copyConfig": {
+    "message": "Copy about:config"
+  },
+  "copyPref": {
+    "message": "Copy the setting name"
+  },
+  "copySupport": {
+    "message": "Copy about:support"
+  },
+  "open": {
+    "message": "Open"
+  },
+  "openFolder": {
+    "message": "Open Folder"
+  },
+  "folderMac": {
+    "message": "Right-click > New Folder."
+  },
+  "folderWin": {
+    "message": "Right-click > New > Folder."
+  },
+  "menuQuit": {
+    "message": "the ☰ menu > Exit"
+  },
+  "right": {
+    "message": "right"
+  },
+  "leftWord": {
+    "message": "left"
+  },
+  "step": {
+    "message": "Step {0} · SwipeTab"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyFailed": {
+    "message": "Copy failed: select the text"
+  }
+}

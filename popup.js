@@ -51,7 +51,7 @@ function render(skip) {
   sample.style.setProperty("--gap", `${Math.round(4 + settings.gap * 0.25)}px`);
   sample.style.setProperty("--radius", `${Math.round(settings.radius * 0.45)}px`);
   sample.style.setProperty("--pick", settings.accent);
-  for (const t of sample.querySelectorAll("span")) t.hidden = !settings.titles;
+  for (const title of sample.querySelectorAll("span")) title.hidden = !settings.titles;
   // Remplissage des curseurs et dégradés teinte / saturation / luminosité.
   for (const r of document.querySelectorAll("input[type=range]:not(.hsl)"))
     r.style.setProperty("--fill", `${100 * (r.value - r.min) / (r.max - r.min)}%`);
@@ -72,8 +72,8 @@ for (const r of document.querySelectorAll("[name=moveKey]")) {
   r.nextElementSibling.textContent = MODS[r.value].label;
   r.parentElement.hidden = r.value === "meta" && !IS_MAC;
 }
-const COMBO = IS_MAC ? "⌃, ⌥ ou ⌘" : "Ctrl, Alt ou Méta";
-const HELP = `Cliquez, puis tapez la combinaison avec ${COMBO}.`;
+const COMBO = t(IS_MAC ? "comboMac" : "combo");
+const HELP = t("shortcutHelp", COMBO);
 let recording = false;
 function stopRecording() {
   recording = false;
@@ -84,7 +84,7 @@ function stopRecording() {
 $("shortcut").onclick = () => {
   recording = true;
   $("shortcut").classList.add("recording");
-  $("shortcut").textContent = "Tapez… (Échap annule)";
+  $("shortcut").textContent = t("typeKeys");
 };
 $("shortcut").onblur = stopRecording;
 $("shortcut").onkeydown = (e) => {
@@ -93,11 +93,11 @@ $("shortcut").onkeydown = (e) => {
   if (e.key === "Escape") return stopRecording();
   if (["Alt", "Control", "Shift", "Meta", "AltGraph"].includes(e.key)) return;
   if (!(e.altKey || e.ctrlKey || e.metaKey) || ["Delete", "Backspace", "Tab"].includes(e.key) || e.key.startsWith("Arrow")) {
-    $("shortcutHelp").textContent = `Combinaison impossible : ajoutez ${COMBO} à une lettre ou un chiffre.`;
+    $("shortcutHelp").textContent = t("comboBad", COMBO);
     return;
   }
   if (IS_MAC && e.metaKey && "qwtnhm".includes(keyName(e))) {
-    $("shortcutHelp").textContent = "Combinaison réservée par macOS ou Firefox.";
+    $("shortcutHelp").textContent = t("comboReserved");
     return;
   }
   set({ shortcut: { key: keyName(e), alt: e.altKey, ctrl: e.ctrlKey, shift: e.shiftKey, meta: e.metaKey } });
@@ -123,7 +123,7 @@ $("hoverTabs").onchange = (e) => {
   if (e.target.checked && !["tabs", "all"].includes(settings.hideUi)) change.hideUi = settings.hideUi === "url" ? "all" : "tabs";
   set(change);
 };
-$("version").textContent = `Version ${browser.runtime.getManifest().version}`;
+$("version").textContent = t("version", browser.runtime.getManifest().version);
 for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey", "hideUi"])
   document.querySelectorAll(`[name=${k}]`).forEach((r) => r.onchange = () => set({ [k]: k === "speed" ? +r.value : r.value }));
 $("blur").oninput = (e) => set({ blur: +e.target.value });
@@ -187,8 +187,12 @@ browser.storage.local.get(DEFAULTS).then((saved) => { settings = saved;
 // Position des onglets : c'est un réglage de Firefox, on le lit et on le modifie directement.
 const positions = document.querySelectorAll("[name=position]");
 async function showPosition() {
-  const { value } = await browser.browserSettings.verticalTabs.get({});
-  for (const r of positions) r.checked = r.value === (value ? "left" : "top");
+  try {
+    const { value } = await browser.browserSettings.verticalTabs.get({});
+    for (const r of positions) r.checked = r.value === (value ? "left" : "top");
+  } catch (e) { // réglage absent avant Firefox 142 : on masque le choix
+    $("posLabel").hidden = $("posLabel").nextElementSibling.hidden = true;
+  }
 }
 for (const r of positions) r.onchange = async () => {
   await browser.browserSettings.verticalTabs.set({ value: r.value === "left" });
