@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "SwipeTab",
-  "version": "1.14",
+  "version": "1.0",
   "description": "__MSG_description__",
   "permissions": [
     "<all_urls>",
