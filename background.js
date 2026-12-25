@@ -2,6 +2,22 @@ const shots = new Map();
 const sessions = new Map(); // windowId -> liste d'onglets figée pendant le geste
 const closed = new Map(); // windowId -> onglets fermés depuis la vue
 const restoring = new Set(); // fenêtres où l'on ne doit pas photographier la vue
+// Jeton à usage unique de chaque vue : un site qui chargerait grid.html n'en a pas.
+const tokens = new Map(); // jeton -> { tabId, frameId de la première vue qui le présente }
+const VIEWS = ["grid.html", "overlay.html"].map((p) => browser.runtime.getURL(p));
+function newToken(tabId) {
+  for (const [key, v] of tokens) if (v.tabId === tabId) tokens.delete(key);
+  const token = crypto.randomUUID();
+  tokens.set(token, { tabId, frameId: null });
+  return token;
+}
+function allowed(msg, sender) {
+  if (!VIEWS.includes(sender.url.split(/[?#]/)[0])) return true; // script de contenu
+  const v = tokens.get(msg.token);
+  if (!v || v.tabId !== sender.tab.id) return false;
+  v.frameId ??= sender.frameId;
+  return v.frameId === sender.frameId;
+}
 
 async function capture(windowId) {
   if (restoring.has(windowId)) return;
@@ -24,7 +40,10 @@ browser.tabs.onActivated.addListener(({ windowId, previousTabId }) => {
 browser.tabs.onUpdated.addListener((id, info, tab) => {
   if (info.status === "complete" && tab.active) later(tab.windowId);
 });
-browser.tabs.onRemoved.addListener((id) => shots.delete(id));
+browser.tabs.onRemoved.addListener((id) => {
+  shots.delete(id);
+  for (const [key, v] of tokens) if (v.tabId === id) tokens.delete(key);
+});
 
 let queue = Promise.resolve(); // les crans de molette sont traités dans l'ordre
 function step(windowId, dir) {
@@ -37,6 +56,7 @@ function step(windowId, dir) {
 }
 
 browser.runtime.onMessage.addListener(async (msg, sender) => {
+  if (!allowed(msg, sender)) return;
   const win = sender.tab.windowId;
   if (msg.type === "step") return step(win, msg.dir);
   if (msg.type === "start") {
@@ -52,7 +72,7 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
     // Onglets verticaux ? (Firefox 142+ ; avant, on les considère horizontaux.)
     let vertical = false;
     try { vertical = (await browser.browserSettings.verticalTabs.get({})).value; } catch (e) { /* ancien Firefox */ }
-    return { count: tabs.length, index, vertical };
+    return { count: tabs.length, index, vertical, token: newToken(sender.tab.id) };
   }
   const s = sessions.get(win);
   if (!s) return;

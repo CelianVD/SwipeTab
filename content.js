@@ -27,12 +27,19 @@ function target(x) {
   if (index !== wanted) g.x = x - distanceFor((index - g.start) * sens());
   return index;
 }
-const send = (pos, final) => g.frame && g.frame.contentWindow.postMessage(
-  { pos, final, ...(g.wheel && { way: prefs.wheelAnim !== "auto" ? prefs.wheelAnim : g.vertical ? "btt" : "rtl", speed: prefs.speed }) }, "*");
+const send = (pos, final) => g.frame && tell(g.frame, g.token,
+  { pos, final, ...(g.wheel && { way: prefs.wheelAnim !== "auto" ? prefs.wheelAnim : g.vertical ? "btt" : "rtl", speed: prefs.speed }) });
 
 async function begin(me) {
   g = me;
-  const info = await browser.runtime.sendMessage({ type: "start" });
+  let info;
+  try {
+    info = await browser.runtime.sendMessage({ type: "start" });
+  } catch (e) {
+    console.error(e);
+    if (g === me) g = null;
+    return;
+  }
   if (g !== me) return;
   // Geste éclair (touche relâchée avant que la vue soit prête) : un seul onglet.
   // (À la molette, on affiche quand même la vue pour jouer l'animation.)
@@ -45,13 +52,13 @@ async function begin(me) {
   Object.assign(g, info, { start: info.index });
 
   g.frame = document.createElement("iframe");
-  g.frame.src = browser.runtime.getURL("overlay.html");
+  g.frame.src = `${browser.runtime.getURL("overlay.html")}#${info.token}`;
   g.shield = document.createElement("div");
   const full = "all:initial;position:fixed;top:0;left:0;width:100vw;height:100vh;border:0;z-index:2147483647;";
   g.frame.style.cssText = full + "opacity:0;"; // invisible tant que les images ne sont pas prêtes
   g.shield.style.cssText = full + "cursor:none;";
   g.frame.onload = () => g === me && (me.wheel ? turn() : send(target(me.last)));
-  document.documentElement.append(g.frame, g.shield);
+  g.host = mount(g.frame, g.shield);
   // Si la vue ne répond pas, on ne reste pas bloqué derrière elle.
   setTimeout(() => {
     if (g !== me || !me.wheel || me.ready) return;
@@ -68,7 +75,7 @@ async function end(commit) {
   if (me.count === undefined || (me.wheel && !me.ready)) {
     if (commit) me.released = true; // terminé dès que la vue est prête
     else {
-      if (me.frame) { me.frame.remove(); me.shield.remove(); }
+      if (me.host) me.host.remove();
       g = null;
     }
     return;
@@ -80,7 +87,7 @@ async function end(commit) {
   if (index !== me.start) await browser.runtime.sendMessage({ type: "go", index });
   // Crans reçus pendant la fin de l'animation : aucun n'est perdu.
   for (const dir of me.extra || []) browser.runtime.sendMessage({ type: "step", dir });
-  setTimeout(() => { me.frame.remove(); me.shield.remove(); g = null; }, 80);
+  setTimeout(() => { me.host.remove(); g = null; }, 80);
 }
 
 // Alt + molette avec animation : la même bande d'onglets que le geste souris.
@@ -108,48 +115,71 @@ function wheelStep(dir) {
   wheelTimer = setTimeout(() => end(true), 900);
 }
 
-function closeGrid() { if (grid) grid.remove(); grid = null; }
+// La vue vit dans un shadow DOM fermé : la page ne peut ni l'atteindre ni lire son adresse.
+function mount(...nodes) {
+  const host = document.createElement("swipetab-view");
+  host.style.cssText = "all:initial;";
+  host.attachShadow({ mode: "closed" }).append(...nodes);
+  document.documentElement.append(host);
+  return host;
+}
+// Ordre envoyé à une vue : le jeton prouve qu'il ne vient pas de la page.
+const tell = (frame, token, data) => frame.contentWindow.postMessage({ ...data, token }, "*");
+const tellGrid = (type, more) => tell(grid, grid.token, { type, ...more });
+
+function closeGrid() {
+  if (grid && grid.host) grid.host.remove();
+  grid = null;
+}
 
 async function openGrid() {
   const frame = grid = document.createElement("iframe");
   // Ce qui est tapé avant que la vue soit prête.
   frame.pending = { steps: 0, released: false };
-  await browser.runtime.sendMessage({ type: "start", recent: prefs.order === "recent" });
+  let info;
+  try {
+    info = await browser.runtime.sendMessage({ type: "start", recent: prefs.order === "recent" });
+  } catch (e) { // sinon le raccourci resterait muet jusqu'au rechargement de la page
+    console.error(e);
+    if (grid === frame) closeGrid();
+    return;
+  }
   if (grid !== frame) return;
-  frame.src = browser.runtime.getURL("grid.html");
+  frame.token = info.token;
+  frame.src = `${browser.runtime.getURL("grid.html")}#${info.token}`;
   frame.style.cssText = "all:initial;position:fixed;top:0;left:0;width:100vw;height:100vh;border:0;z-index:2147483647;";
   frame.onload = () => frame.focus();
-  document.documentElement.append(frame);
+  frame.host = mount(frame);
 }
 
 addEventListener("keydown", (e) => {
   if (!e.isTrusted) return;
   if (grid && (e.key === "Delete" || e.key === "Backspace")) { // si la vue n'a pas le clavier
     e.preventDefault();
-    if (!grid.pending) grid.contentWindow.postMessage("glisse-delete", "*");
+    if (!grid.pending) tellGrid("glisse-delete");
     return;
   }
   if (grid && isUndo(e)) {
     e.preventDefault();
-    if (!grid.pending && !e.repeat) grid.contentWindow.postMessage("glisse-undo", "*");
+    if (!grid.pending && !e.repeat) tellGrid("glisse-undo");
     return;
   }
   if (grid && isPin(e, prefs.shortcut) && !isShortcut(e, prefs.shortcut)) {
     e.preventDefault();
-    if (!grid.pending && !e.repeat) grid.contentWindow.postMessage("glisse-pin", "*");
+    if (!grid.pending && !e.repeat) tellGrid("glisse-pin");
     return;
   }
   if (!isShortcut(e, prefs.shortcut) || g || e.repeat) return;
   e.preventDefault();
   if (!grid) openGrid();
   else if (grid.pending) grid.pending.steps++;
-  else grid.contentWindow.postMessage("glisse-next", "*");
+  else tellGrid("glisse-next");
 }, true);
 
 addEventListener("message", (e) => {
   if (e.data === "glisse-close" && e.origin + "/" === browser.runtime.getURL("")) closeGrid();
   if (e.data === "glisse-grid-ready" && grid && grid.pending && e.origin + "/" === browser.runtime.getURL("")) {
-    grid.contentWindow.postMessage({ type: "glisse-pending", ...grid.pending }, "*");
+    tellGrid("glisse-pending", grid.pending);
     grid.pending = null;
   }
   if (e.data === "glisse-ready" && g && g.frame && e.origin + "/" === browser.runtime.getURL("")) {
@@ -176,7 +206,7 @@ addEventListener("keyup", (e) => {
   if (grid && e.key === holdKey(prefs.shortcut)) {
     e.preventDefault();
     if (grid.pending) grid.pending.released = true;
-    else grid.contentWindow.postMessage("glisse-release", "*");
+    else tellGrid("glisse-release");
   }
   if (e.key === "Control") ctrlDown = false;
   if (e.key !== move().key) return;
@@ -224,4 +254,9 @@ addEventListener("wheel", (e) => {
 }, { capture: true, passive: false });
 
 // Après fermeture de l'onglet courant, la vue se rouvre sur le voisin.
-browser.runtime.onMessage.addListener((msg) => { if (msg.type === "open-grid" && !grid) openGrid(); });
+browser.runtime.onMessage.addListener((msg) => {
+  // La vue couvre-t-elle la page ? Si oui, pas de photo.
+  if (msg.type === "covered") return Promise.resolve(!!(grid?.isConnected || g?.frame?.isConnected));
+  if (msg.type === "close-grid") closeGrid();
+  if (msg.type === "open-grid" && !grid) openGrid();
+});

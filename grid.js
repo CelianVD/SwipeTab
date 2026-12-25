@@ -8,7 +8,8 @@ const GROUP_COLORS = { blue: "#0060df", purple: "#8000d7", cyan: "#00848b", oran
   pink: "#c7007e", green: "#028700", gray: "#5b5b66", grey: "#5b5b66", red: "#c50042" };
 
 const el = (tag, className, text) => Object.assign(document.createElement(tag), { className: className || "", textContent: text || "" });
-const send = (msg) => browser.runtime.sendMessage(msg);
+const token = location.hash.slice(1);
+const send = (msg) => browser.runtime.sendMessage({ ...msg, token });
 const keyOf = (item) => (item.group !== undefined ? `g${item.group}` : `t${item.tab.id}`);
 const ref = (item) => (item.group !== undefined ? { groupId: item.group } : { tabId: item.tab.id });
 
@@ -445,16 +446,18 @@ function commit() {
 }
 // Alt+Q de nouveau : comme la flèche droite.
 function next() { focusCard(sel + 1); }
-// Relayé par la page quand la vue n'a pas le focus clavier.
+// Relayé par le script de contenu quand la vue n'a pas le focus clavier.
 addEventListener("message", (e) => {
-  if (e.data === "glisse-next") next();
-  else if (e.data === "glisse-release") commit();
-  else if (e.data === "glisse-undo") undoClose();
-  else if (e.data === "glisse-pin") togglePin(cards[sel]);
-  else if (e.data === "glisse-delete") closeTab(cards[sel]);
-  else if (e.data && e.data.type === "glisse-pending") {
-    for (let i = 0; i < e.data.steps; i++) next();
-    if (e.data.released) commit();
+  if (!token || e.data?.token !== token) return; // la page n'a pas le jeton
+  const { type, steps, released } = e.data;
+  if (type === "glisse-next") next();
+  else if (type === "glisse-release") commit();
+  else if (type === "glisse-undo") undoClose();
+  else if (type === "glisse-pin") togglePin(cards[sel]);
+  else if (type === "glisse-delete") closeTab(cards[sel]);
+  else if (type === "glisse-pending") {
+    for (let i = 0; i < steps; i++) next();
+    if (released) commit();
   }
 });
 
