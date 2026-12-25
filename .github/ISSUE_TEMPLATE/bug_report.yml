@@ -1,0 +1,79 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas comme prévu
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler ce problème ! Avant de continuer, jetez un œil aux [issues existantes](https://github.com/CelianVD/SwitchTab/issues) : le bug a peut-être déjà été signalé.
+  - type: textarea
+    id: description
+    attributes:
+      label: Que se passe-t-il ?
+      description: Décrivez le problème en quelques phrases.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      description: Les étapes précises qui mènent au problème.
+      placeholder: |
+        1. Aller sur …
+        2. Cliquer dans le champ …
+        3. Taper …
+        4. Voir que …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ce que vous attendiez
+      description: Quel comportement auriez-vous voulu voir ?
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Navigateur
+      options:
+        - Firefox (ordinateur)
+        - Firefox pour Android
+        - Chrome
+        - Edge
+        - Brave
+        - Autre (à préciser plus bas)
+    validations:
+      required: true
+  - type: input
+    id: browser-version
+    attributes:
+      label: Version du navigateur
+      placeholder: "Ex. : Firefox 140.0"
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Version de l'extension
+      description: Visible dans la page des modules ou des extensions du navigateur.
+      placeholder: "Ex. : 2.2"
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site concerné
+      description: L'adresse du site où le problème apparaît, si c'est lié à un site précis.
+      placeholder: "https://exemple.fr"
+  - type: input
+    id: system
+    attributes:
+      label: Système d'exploitation
+      placeholder: "Ex. : macOS 15, Windows 11, Android 15"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Captures d'écran ou autres informations (recommendé)
+      description: Une capture d'écran ou une vidéo aide beaucoup. Vous pouvez la glisser directement ici.
