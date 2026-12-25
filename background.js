@@ -112,22 +112,27 @@ browser.runtime.onMessage.addListener(async (msg, sender) => {
 
 // Barres masquées : des marques invisibles dans le titre de la fenêtre, lues par userChrome.css.
 const TABS = "\u2063", URLBAR = "\u2064";
-const MARKS = { none: "", tabs: TABS, url: URLBAR, all: TABS + URLBAR + "\u2062" };
+const BOOKMARKS = "\u2062", HOVER = "\u2061";
 async function markWindows() {
-  const { hideUi } = await browser.storage.local.get({ hideUi: "none" });
+  const s = await browser.storage.local.get({ hideUi: "none", hideBookmarks: false, hoverTabs: false });
+  const tabs = s.hideUi === "tabs" || s.hideUi === "all";
+  const mark = (tabs ? TABS : "")
+    + (s.hideUi === "url" || s.hideUi === "all" ? URLBAR : "")
+    + (s.hideUi === "all" || (s.hideUi === "url" && s.hideBookmarks) ? BOOKMARKS : "")
+    + (tabs && s.hoverTabs ? HOVER : "");
   for (const w of await browser.windows.getAll()) {
-    await browser.windows.update(w.id, { titlePreface: MARKS[hideUi] }).catch(console.error);
+    await browser.windows.update(w.id, { titlePreface: mark }).catch(console.error);
   }
 }
-browser.storage.onChanged.addListener((changes) => { if (changes.hideUi) markWindows(); });
+browser.storage.onChanged.addListener((c) => { if (c.hideUi || c.hideBookmarks || c.hoverTabs) markWindows(); });
 browser.windows.onCreated.addListener(markWindows);
 markWindows();
 
-// Issue de secours au clavier : réaffiche tout, puis remet le dernier choix.
+// Issue de secours au clavier : réaffiche toujours tout, sans jamais masquer.
 browser.commands.onCommand.addListener(async (name) => {
   if (name !== "toggle-ui") return;
-  const { hideUi, lastUi } = await browser.storage.local.get({ hideUi: "none", lastUi: "all" });
-  browser.storage.local.set(hideUi === "none" ? { hideUi: lastUi } : { hideUi: "none", lastUi: hideUi });
+  await browser.storage.local.set({ hideUi: "none" });
+  await markWindows();
 });
 
 // Présentation à la première installation.

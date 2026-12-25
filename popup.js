@@ -31,8 +31,10 @@ function render(skip) {
   for (const k of ["size", "gap", "radius", "step", "padStep"]) {
     $(k).value = settings[k]; $(`${k}Out`).textContent = `${settings[k]} px`;
   }
-  for (const k of ["titles", "gesture", "invert", "wheel"]) $(k).checked = settings[k];
+  for (const k of ["titles", "gesture", "invert", "wheel", "hideBookmarks", "hoverTabs"]) $(k).checked = settings[k];
   $("wheelBox").hidden = !settings.wheel;
+  $("bookmarksBox").hidden = settings.hideUi !== "url";
+  $("hoverBox").hidden = !["tabs", "all"].includes(settings.hideUi);
   for (const m of document.querySelectorAll(".mod")) m.textContent = MODS[settings.moveKey].label;
   $("wheelOff").hidden = settings.speed !== 0;
   for (const b of $("accents").children) b.setAttribute("aria-pressed", b.value === settings.accent);
@@ -116,7 +118,7 @@ for (const c of ["#6ea8ff", "#ffffff", "#22c55e", "#facc15", "#f97316", "#ef4444
   $("accents").append(b);
 }
 for (const k of ["size", "gap", "radius", "step", "padStep"]) $(k).oninput = (e) => set({ [k]: +e.target.value });
-for (const k of ["titles", "gesture", "invert", "wheel"]) $(k).onchange = (e) => set({ [k]: e.target.checked });
+for (const k of ["titles", "gesture", "invert", "wheel", "hideBookmarks", "hoverTabs"]) $(k).onchange = (e) => set({ [k]: e.target.checked });
 for (const k of ["mode", "speed", "order", "wheelAnim", "moveKey", "hideUi"])
   document.querySelectorAll(`[name=${k}]`).forEach((r) => r.onchange = () => set({ [k]: k === "speed" ? +r.value : r.value }));
 $("blur").oninput = (e) => set({ blur: +e.target.value });
