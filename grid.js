@@ -38,6 +38,17 @@ function focusTab(i) {
   buttons[sel].focus();
 }
 
+// Icône MapPin de Papicons (licence MIT, voir papicons-LICENSE.txt).
+function pinIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+  for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", width: 16, height: 16, fill: "#fff" })) svg.setAttribute(k, v);
+  path.setAttribute("fill-rule", "evenodd");
+  path.setAttribute("d", "M12 3c4.418 0 8 3 8 8.389 0 4.159-4.765 8.219-6.94 9.855a1.75 1.75 0 0 1-2.12 0C8.765 19.608 4 15.548 4 11.39 4 5.999 7.582 3 12 3m0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6");
+  svg.append(path);
+  return svg;
+}
+
 function makeButton(t, delay) {
   const b = document.createElement("button"), view = document.createElement("div"), name = document.createElement("div");
   view.className = "view"; name.className = "name";
@@ -51,7 +62,7 @@ function makeButton(t, delay) {
     cross.className = "close"; cross.textContent = "✕"; cross.title = `Fermer l’onglet (${IS_MAC ? "⌫" : "Suppr"})`;
     cross.onclick = (e) => { e.stopPropagation(); closeTab(b); };
     const pin = document.createElement("span");
-    pin.className = "pin"; pin.textContent = "📌"; pin.title = "Onglet épinglé (P pour détacher)";
+    pin.className = "pin"; pin.append(pinIcon()); pin.title = "Onglet épinglé (P pour détacher)";
     b.append(cross, pin);
   }
   setPinned(b, t.pinned);
