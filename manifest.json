@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "Glisse-onglets",
+  "name": "SwitchTab",
   "version": "1.12",
   "description": "Une touche + la souris ou le pavé tactile pour changer d'onglet (Alt / Option par défaut).",
   "permissions": [
@@ -11,7 +11,7 @@
     "sessions"
   ],
   "browser_action": {
-    "default_title": "Glisse-onglets",
+    "default_title": "SwitchTab",
     "default_popup": "popup.html"
   },
   "background": {

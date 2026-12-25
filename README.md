@@ -1,8 +1,6 @@
-# <img src="icons/Butterfly.svg" width="32" height="32" alt=""> SwipeTab
+# <img src="icons/Butterfly.svg" width="32" height="32" alt=""> SwitchTab
 
 **Changez d’onglet d’un simple geste.** Extension Firefox : **Alt + souris**, molette ou pavé tactile, avec aperçu des pages.
-
-> Dans Firefox, l’extension apparaît sous le nom **Glisse-onglets** (version 1.12).
 
 ## <img src="icons/Sparkles.svg" width="24" height="24" alt=""> Fonctionnalités
 

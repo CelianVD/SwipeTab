@@ -59,7 +59,7 @@ function enter() {
 }
 addEventListener("visibilitychange", enter);
 enter();
-document.title = `Étape ${step} · Glisse-onglets`;
+document.title = `Étape ${step} · SwitchTab`;
 $("skip").hidden = step === 4;
 
 let next; // promesse de l'onglet suivant
