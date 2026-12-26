@@ -417,6 +417,34 @@ Promise.all([send({ type: "data" }), browser.storage.local.get(DEFAULTS)]).then(
   parent.postMessage("glisse-close", "*");
 });
 
+// Molette ou deux doigts : déplace la sélection (vers la droite ou le bas = suivante au pavé).
+let swipeX = 0, swipeY = 0, swipeTime = 0;
+addEventListener("wheel", (e) => {
+  e.preventDefault(); // avec Alt, Firefox naviguerait dans l'historique
+  const notch = e.deltaMode !== 0; // lu avant deltaX / deltaY
+  if (!prefs?.wheel || chosen || drag || document.querySelector(".rename")) return;
+  if (e.ctrlKey && !prefs.shortcut.ctrl) return; // pincement
+  const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+  const list = cards[sel]?.parentElement.closest("#board, .list");
+  // Miniatures qui débordent : la verticale fait défiler.
+  if (!horizontal && list && list.scrollHeight > list.clientHeight + 1) {
+    list.scrollTop += e.deltaY * (notch ? 40 : 1);
+    return;
+  }
+  const move = (dir) => horizontal ? focusCard(sel + dir) : moveRow(dir);
+  const delta = horizontal ? e.deltaX : e.deltaY;
+  if (!delta) return;
+  if (notch) return move(Math.sign(delta));
+  if (e.timeStamp - swipeTime > 400) swipeX = swipeY = 0;
+  swipeTime = e.timeStamp;
+  if (horizontal) { swipeX -= delta; swipeY = 0; }
+  else { swipeY -= delta; swipeX = 0; }
+  const sum = horizontal ? swipeX : swipeY;
+  if (Math.abs(sum) < prefs.padStep) return;
+  swipeX = swipeY = 0;
+  move(Math.sign(sum));
+}, { passive: false });
+
 addEventListener("keydown", (e) => {
   if (e.target.matches?.("input")) return;
   if (e.key === "Escape") { e.preventDefault(); if (drag) endDrag(); else back(); }

@@ -30,7 +30,7 @@ addEventListener("message", (e) => { goal = e.data.pos;
   document.body.classList.toggle("final", !!e.data.final); // coins droits à l'arrivée
   move(); });
 
-browser.runtime.sendMessage({ type: "data" }).then(async ({ tabs, index }) => {
+browser.runtime.sendMessage({ type: "data", token: location.hash.slice(1) }).then(async ({ tabs, index }) => {
   const images = [];
   cards = tabs.map((t) => {
     const card = document.createElement("div"), view = document.createElement("div");
