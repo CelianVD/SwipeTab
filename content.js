@@ -93,7 +93,7 @@ async function end(commit) {
 // Alt + molette avec animation : la même bande d'onglets que le geste souris.
 let wheelTimer = 0;
 function turn() {
-  const wanted = g.pad ? sens() * Math.trunc(-g.sum / prefs.padStep) : g.steps;
+  const wanted = g.pad ? sens() * Math.round(-g.sum / prefs.padStep) : g.steps;
   g.steps = clamp(g.start + wanted, g.count) - g.start;
   // Au bout de la liste : un demi-tour doit répondre tout de suite.
   if (g.pad && g.steps !== wanted) g.sum = -sens() * g.steps * prefs.padStep;
@@ -119,6 +119,7 @@ function wheelStep(dir) {
   wheelTimer = setTimeout(() => end(true), 900);
 }
 
+const PAD_START = 8; // px avant d'afficher la vue ; le premier onglet vient à mi-course
 // Alt + deux doigts à l'horizontale : comme Alt + souris, la bande suit les doigts
 // et seul le relâchement de la touche valide.
 function swipe(dx) {
@@ -263,7 +264,7 @@ addEventListener("wheel", (e) => {
     if (g?.pad) return swipe(e.deltaX);
     if (Math.sign(e.deltaX) !== Math.sign(wheelSum)) wheelSum = 0;
     wheelSum += e.deltaX;
-    if (Math.abs(wheelSum) >= prefs.padStep) { swipe(wheelSum); wheelSum = 0; }
+    if (Math.abs(wheelSum) >= PAD_START) { swipe(wheelSum); wheelSum = 0; }
     return;
   }
   if (notch) wheelSum = Math.sign(d);
