@@ -255,7 +255,7 @@
     "message": "Gardez {0} enfoncée, glissez la souris vers la {1}, puis relâchez."
   },
   "touchpad": {
-    "message": "Sur un pavé tactile, déplacez simplement un doigt."
+    "message": "Souris ou pavé tactile, au choix : sur le pavé, déplacez un doigt, ou balayez à deux doigts à gauche ou à droite sans lâcher la touche. La sensibilité se règle avec le bouton de l’extension."
   },
   "bravo": {
     "message": "Bravo, {0} {1}"
@@ -264,7 +264,7 @@
     "message": "c’est ça !"
   },
   "wheelToo": {
-    "message": "Même chose avec la molette, ou deux doigts sur le pavé tactile."
+    "message": "Même chose avec la molette, ou deux doigts sur le pavé tactile. Leur sensibilité sur le pavé se règle aussi avec le bouton de l’extension."
   },
   "do2": {
     "message": "Gardez {0} et faites un cran de molette vers le bas, ou balayez à deux doigts."

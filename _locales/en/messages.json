@@ -255,7 +255,7 @@
     "message": "Hold {0}, slide the mouse to the {1}, then release."
   },
   "touchpad": {
-    "message": "On a touchpad, just move one finger."
+    "message": "Mouse or touchpad, your choice: on the touchpad, move one finger, or swipe left or right with two fingers while holding the key. You can adjust sensitivity from the extension button."
   },
   "bravo": {
     "message": "Well done, {0} {1}"
@@ -264,7 +264,7 @@
     "message": "that’s it!"
   },
   "wheelToo": {
-    "message": "Same thing with the wheel, or two fingers on the touchpad."
+    "message": "Same thing with the wheel, or two fingers on the touchpad. You can also adjust touchpad sensitivity from the extension button."
   },
   "do2": {
     "message": "Hold {0} and scroll one notch down, or swipe with two fingers."

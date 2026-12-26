@@ -7,13 +7,15 @@
 ### <img src="icons/ArrowRight.svg" width="20" height="20" alt=""> Changer d’onglet
 
 - **Geste souris** : maintenez `Alt`, glissez à gauche ou à droite, puis relâchez.
-- **Molette et pavé tactile** : `Alt` + un cran de molette, ou un balayage à deux doigts.
+- **Molette** : `Alt` + un cran de molette.
+- **Pavé tactile** : `Alt` + balayage à deux doigts à gauche ou à droite, puis relâchez `Alt`.
 - **Aperçu animé** : les pages défilent sous vos yeux avant validation.
 - **Annulation** : `Échap`, ou revenez à votre point de départ avec la souris.
 
 ### <img src="icons/Grid.svg" width="20" height="20" alt=""> Vue d’ensemble (`Alt + Q`)
 
 - **Toutes les miniatures** de la fenêtre, à parcourir comme avec Alt+Tab.
+- **Molette et pavé tactile** : un cran ou un balayage à deux doigts déplace la sélection.
 - **Gestion des onglets** : fermer, rouvrir, épingler.
 - **Groupes de Firefox** : un rectangle avec les mini-onglets, le nom et la couleur du groupe. Cliquez sur un mini-onglet pour y aller directement.
 - **Plus de 4 onglets** : la dernière case affiche `+X` et déplie le groupe (au clavier : `Entrée` ou `↓`).

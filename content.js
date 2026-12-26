@@ -28,7 +28,7 @@ function target(x) {
   return index;
 }
 const send = (pos, final) => g.frame && tell(g.frame, g.token,
-  { pos, final, ...(g.wheel && { way: prefs.wheelAnim !== "auto" ? prefs.wheelAnim : g.vertical ? "btt" : "rtl", speed: prefs.speed }) });
+  { pos, final, ...(g.wheel && !g.pad && { way: prefs.wheelAnim !== "auto" ? prefs.wheelAnim : g.vertical ? "btt" : "rtl", speed: prefs.speed }) });
 
 async function begin(me) {
   g = me;
@@ -93,7 +93,10 @@ async function end(commit) {
 // Alt + molette avec animation : la même bande d'onglets que le geste souris.
 let wheelTimer = 0;
 function turn() {
-  g.steps = clamp(g.start + g.steps, g.count) - g.start;
+  const wanted = g.pad ? sens() * Math.trunc(-g.sum / prefs.padStep) : g.steps;
+  g.steps = clamp(g.start + wanted, g.count) - g.start;
+  // Au bout de la liste : un demi-tour doit répondre tout de suite.
+  if (g.pad && g.steps !== wanted) g.sum = -sens() * g.steps * prefs.padStep;
   send(g.start + g.steps);
 }
 function wheelStep(dir) {
@@ -106,6 +109,7 @@ function wheelStep(dir) {
   const fresh = !g;
   if (fresh) g = { steps: 0 };
   g.wheel = true; // un geste souris en cours passe à la molette
+  g.pad = false;
   g.released = false;
   g.steps = (g.steps || 0) + dir;
   if (g.count !== undefined) turn();
@@ -113,6 +117,21 @@ function wheelStep(dir) {
   // Validation au relâchement de la touche, ou après un court arrêt de la molette.
   clearTimeout(wheelTimer);
   wheelTimer = setTimeout(() => end(true), 900);
+}
+
+// Alt + deux doigts à l'horizontale : comme Alt + souris, la bande suit les doigts
+// et seul le relâchement de la touche valide.
+function swipe(dx) {
+  if (g && g.ending) return;
+  const fresh = !g;
+  if (fresh) g = { steps: 0 };
+  clearTimeout(wheelTimer);
+  if (!g.pad) g.sum = -sens() * (g.steps || 0) * prefs.padStep;
+  g.pad = g.wheel = true;
+  g.released = false;
+  g.sum += dx;
+  if (g.count !== undefined) turn();
+  if (fresh) begin(g);
 }
 
 // La vue vit dans un shadow DOM fermé : la page ne peut ni l'atteindre ni lire son adresse.
@@ -239,6 +258,14 @@ addEventListener("wheel", (e) => {
   const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
   if (!d) return;
   anchor = null;
+  if (!notch && (g?.pad || Math.abs(e.deltaX) > Math.abs(e.deltaY))) {
+    padTime = padHeld = now;
+    if (g?.pad) return swipe(e.deltaX);
+    if (Math.sign(e.deltaX) !== Math.sign(wheelSum)) wheelSum = 0;
+    wheelSum += e.deltaX;
+    if (Math.abs(wheelSum) >= prefs.padStep) { swipe(wheelSum); wheelSum = 0; }
+    return;
+  }
   if (notch) wheelSum = Math.sign(d);
   else {
     // Le pavé envoie beaucoup de petits défilements : on les cumule.
